@@ -1,0 +1,26 @@
+[
+  {
+    "id": "saarathi",
+    "year": "2021",
+    "title": "Saarathi: Navigating India's COVID-Safe Routes",
+    "byline": "Navigating India's COVID-Safe Routes in real time.",
+    "description": "Real-time safe routing using population density, COVID threat data, containment zones, and weather.",
+    "image": "assets/projects/saarathi/cover%20image.png",
+    "link": "projects/saarathi.html",
+    "tags": ["ai", "maps", "python"],
+    "tagLabels": ["AI", "Maps", "Python"],
+    "selected": true
+  },
+  {
+    "id": "cold-fusion",
+    "year": "2022",
+    "title": "Cold Fusion Made Possible",
+    "byline": "Who knew ice cubes had such chemistry with nuclear particles?",
+    "description": "Who knew ice cubes had such chemistry with nuclear particles?",
+    "image": "assets/projects/cold_fusion/cold_fusion.jpg",
+    "link": "#",
+    "tags": ["fun"],
+    "tagLabels": ["Fun"],
+    "selected": true
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "topic": "ai",
+    "type": "video",
+    "icon": "fa-youtube-play",
+    "title": "Neural Networks: Zero to Hero",
+    "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "metaLabel": "Video &nbsp;&middot;&nbsp; AI &amp; LLM",
+    "description": "Andrej Karpathy's playlist building neural networks from scratch in code — starting from micrograd all the way to a GPT. The clearest ground-up treatment of modern deep learning I've found."
+  },
+  {
+    "topic": "ai",
+    "type": "notes",
+    "icon": "fa-file-text-o",
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "metaLabel": "Paper &nbsp;&middot;&nbsp; AI &amp; LLM",
+    "description": "Vaswani et al., 2017. The original Transformer paper. Still worth reading in full — the architecture section is surprisingly readable and the ablations are instructive."
+  },
+  {
+    "topic": "maths",
+    "type": "video",
+    "icon": "fa-youtube-play",
+    "title": "Essence of Linear Algebra",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "metaLabel": "Video &nbsp;&middot;&nbsp; Mathematics",
+    "description": "3Blue1Brown's visual series on linear algebra. Best geometric intuition for vectors, matrices, determinants, and eigenvectors — essential before diving into ML theory."
+  }
+]

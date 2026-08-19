@@ -87,45 +87,7 @@
                   <span class="project-filter" data-type="code">Code</span>
                </div>
 
-               <div id="resourceList">
-
-                  <div class="resource-item" data-topic="ai" data-type="video">
-                     <div class="resource-icon"><i class="fa fa-youtube-play"></i></div>
-                     <div class="resource-body">
-                        <p class="resource-title">
-                           <a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
-                           <i class="fa fa-external-link resource-ext"></i>
-                        </p>
-                        <p class="resource-meta">Video &nbsp;&middot;&nbsp; AI &amp; LLM</p>
-                        <p class="resource-desc">Andrej Karpathy's playlist building neural networks from scratch in code — starting from micrograd all the way to a GPT. The clearest ground-up treatment of modern deep learning I've found.</p>
-                     </div>
-                  </div>
-
-                  <div class="resource-item" data-topic="ai" data-type="notes">
-                     <div class="resource-icon"><i class="fa fa-file-text-o"></i></div>
-                     <div class="resource-body">
-                        <p class="resource-title">
-                           <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
-                           <i class="fa fa-external-link resource-ext"></i>
-                        </p>
-                        <p class="resource-meta">Paper &nbsp;&middot;&nbsp; AI &amp; LLM</p>
-                        <p class="resource-desc">Vaswani et al., 2017. The original Transformer paper. Still worth reading in full — the architecture section is surprisingly readable and the ablations are instructive.</p>
-                     </div>
-                  </div>
-
-                  <div class="resource-item" data-topic="maths" data-type="video">
-                     <div class="resource-icon"><i class="fa fa-youtube-play"></i></div>
-                     <div class="resource-body">
-                        <p class="resource-title">
-                           <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">Essence of Linear Algebra</a>
-                           <i class="fa fa-external-link resource-ext"></i>
-                        </p>
-                        <p class="resource-meta">Video &nbsp;&middot;&nbsp; Mathematics</p>
-                        <p class="resource-desc">3Blue1Brown's visual series on linear algebra. Best geometric intuition for vectors, matrices, determinants, and eigenvectors — essential before diving into ML theory.</p>
-                     </div>
-                  </div>
-
-               </div>
+               <div id="resourceList"></div>
             </div>
          </div>
       </div>
@@ -152,13 +114,29 @@
 
          function applyResourceFilters() {
             document.querySelectorAll('.resource-item').forEach(function(item) {
-               var topic = item.dataset.topic || '';
-               var type = item.dataset.type || '';
-               var topicMatch = activeTopic === 'all' || topic === activeTopic;
-               var typeMatch = activeType === 'all' || type === activeType;
+               var topicMatch = activeTopic === 'all' || item.dataset.topic === activeTopic;
+               var typeMatch = activeType === 'all' || item.dataset.type === activeType;
                item.style.display = (topicMatch && typeMatch) ? 'flex' : 'none';
             });
          }
+
+         function renderResources(items) {
+            document.getElementById('resourceList').innerHTML = items.map(function(r) {
+               return '<div class="resource-item" data-topic="' + r.topic + '" data-type="' + r.type + '">' +
+                  '<div class="resource-icon"><i class="fa ' + r.icon + '"></i></div>' +
+                  '<div class="resource-body">' +
+                  '<p class="resource-title"><a href="' + r.url + '" target="_blank" rel="noopener">' + r.title + '</a>' +
+                  '<i class="fa fa-external-link resource-ext"></i></p>' +
+                  '<p class="resource-meta">' + r.metaLabel + '</p>' +
+                  '<p class="resource-desc">' + r.description + '</p>' +
+                  '</div></div>';
+            }).join('');
+            applyResourceFilters();
+         }
+
+         fetch('data/resources.json')
+            .then(function(r) { return r.json(); })
+            .then(renderResources);
 
          document.querySelectorAll('.blog-filter-btn[data-topic]').forEach(function(btn) {
             btn.addEventListener('click', function() {

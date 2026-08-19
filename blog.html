@@ -70,19 +70,7 @@
 
             <!-- PICKS: horizontal scroll cards (starred posts only) -->
             <div class="tab-pane active" id="blog-picks">
-               <div class="projects-scroll">
-
-                  <a href="#" class="project-card">
-                     <div class="project-card-image">
-                        <img src="https://images.unsplash.com/photo-1678962855744-bf84750152c6?q=80&w=600&auto=format&fit=crop" alt="Wordle" />
-                     </div>
-                     <div class="project-card-body">
-                        <div class="project-card-title">Crunching Numbers in Wordle!</div>
-                        <p class="project-card-byline">Jan 2023 &middot; Maths &middot; Physics</p>
-                     </div>
-                  </a>
-
-               </div>
+               <div class="projects-scroll" id="blogPicksScroll"></div>
             </div>
 
             <!-- ALL: sidebar filters + post list -->
@@ -99,35 +87,7 @@
                      <div class="blog-picks-toggle" id="picksToggle">&#9733; Picks only</div>
                   </div>
 
-                  <div class="blog-list" id="blogList">
-
-                     <div class="blog-list-item" data-tags="maths physics" data-starred="true">
-                        <div class="blog-list-thumb">
-                           <img src="https://images.unsplash.com/photo-1678962855744-bf84750152c6?q=80&w=300&auto=format&fit=crop" alt="Wordle" />
-                        </div>
-                        <div class="blog-list-body">
-                           <p class="blog-list-title">
-                              <a href="#">Crunching Numbers in Wordle!</a><span class="blog-list-star">&#9733;</span>
-                           </p>
-                           <p class="blog-list-meta">January 15, 2023 &nbsp;&middot;&nbsp; maths &middot; physics</p>
-                           <p class="blog-list-excerpt">Wordle has gained immense popularity as a New York Times game, known for its diverse strategies. A dive into information theory and finding the mathematically optimal starting word.</p>
-                        </div>
-                     </div>
-
-                     <div class="blog-list-item" data-tags="maths finance" data-starred="false">
-                        <div class="blog-list-thumb">
-                           <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=300&auto=format&fit=crop" alt="Graph Theory" />
-                        </div>
-                        <div class="blog-list-body">
-                           <p class="blog-list-title">
-                              <a href="#">Community Detection in Financial Firms using Graph Theory</a>
-                           </p>
-                           <p class="blog-list-meta">August 21, 2018 &nbsp;&middot;&nbsp; maths &middot; finance</p>
-                           <p class="blog-list-excerpt">Applying graph-theoretic community detection algorithms to model relationships between financial institutions — uncovering hidden structure in market networks.</p>
-                        </div>
-                     </div>
-
-                  </div>
+                  <div class="blog-list" id="blogList"></div>
                </div>
             </div>
 
@@ -157,12 +117,39 @@
          function applyBlogFilters() {
             document.querySelectorAll('.blog-list-item').forEach(function(item) {
                var tags = item.dataset.tags ? item.dataset.tags.split(' ') : [];
-               var starred = item.dataset.starred === 'true';
                var tagMatch = activeTag === 'all' || tags.includes(activeTag);
-               var picksMatch = !picksOnly || starred;
+               var picksMatch = !picksOnly || item.dataset.starred === 'true';
                item.style.display = (tagMatch && picksMatch) ? 'flex' : 'none';
             });
          }
+
+         function renderBlog(items) {
+            document.getElementById('blogPicksScroll').innerHTML = items.filter(function(p) { return p.starred; }).map(function(p) {
+               return '<a href="' + p.url + '" class="project-card">' +
+                  '<div class="project-card-image"><img src="' + p.thumb + '" alt="' + p.title + '" /></div>' +
+                  '<div class="project-card-body">' +
+                  '<div class="project-card-title">' + p.title + '</div>' +
+                  '<p class="project-card-byline">' + p.date + ' &middot; ' + p.tags.join(' &middot; ') + '</p>' +
+                  '</div></a>';
+            }).join('');
+
+            document.getElementById('blogList').innerHTML = items.map(function(p) {
+               return '<div class="blog-list-item" data-tags="' + p.tags.join(' ') + '" data-starred="' + p.starred + '">' +
+                  '<div class="blog-list-thumb"><img src="' + p.thumbSmall + '" alt="' + p.title + '" /></div>' +
+                  '<div class="blog-list-body">' +
+                  '<p class="blog-list-title"><a href="' + p.url + '">' + p.title + '</a>' +
+                  (p.starred ? '<span class="blog-list-star">&#9733;</span>' : '') + '</p>' +
+                  '<p class="blog-list-meta">' + p.date + ' &nbsp;&middot;&nbsp; ' + p.tags.join(' &middot; ') + '</p>' +
+                  '<p class="blog-list-excerpt">' + p.excerpt + '</p>' +
+                  '</div></div>';
+            }).join('');
+
+            applyBlogFilters();
+         }
+
+         fetch('data/posts.json')
+            .then(function(r) { return r.json(); })
+            .then(renderBlog);
 
          document.querySelectorAll('.blog-filter-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {

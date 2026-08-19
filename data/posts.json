@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "wordle",
+    "title": "Crunching Numbers in Wordle!",
+    "date": "January 15, 2023",
+    "dateSort": "2023-01-15",
+    "tags": ["maths", "physics"],
+    "starred": true,
+    "thumb": "https://images.unsplash.com/photo-1678962855744-bf84750152c6?q=80&w=600&auto=format&fit=crop",
+    "thumbSmall": "https://images.unsplash.com/photo-1678962855744-bf84750152c6?q=80&w=300&auto=format&fit=crop",
+    "excerpt": "Wordle has gained immense popularity as a New York Times game, known for its diverse strategies. A dive into information theory and finding the mathematically optimal starting word.",
+    "url": "#"
+  },
+  {
+    "slug": "graph-theory-finance",
+    "title": "Community Detection in Financial Firms using Graph Theory",
+    "date": "August 21, 2018",
+    "dateSort": "2018-08-21",
+    "tags": ["maths", "finance"],
+    "starred": false,
+    "thumb": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=600&auto=format&fit=crop",
+    "thumbSmall": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=300&auto=format&fit=crop",
+    "excerpt": "Applying graph-theoretic community detection algorithms to model relationships between financial institutions — uncovering hidden structure in market networks.",
+    "url": "#"
+  }
+]

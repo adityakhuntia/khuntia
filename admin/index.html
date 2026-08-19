@@ -5,198 +5,62 @@
    <title>Admin — Aditya Khuntia</title>
    <meta name="viewport" content="width=device-width, initial-scale=1">
    <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
-   <link href='https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;600&display=swap' rel='stylesheet' type='text/css'>
    <style>
       *, *::before, *::after { box-sizing: border-box; }
       html { font-size: 80%; }
-      body {
-         font-family: 'Raleway', sans-serif;
-         color: #111;
-         background: #fafafa;
-         margin: 0;
-         padding: 0;
-      }
-      .admin-wrap {
-         max-width: 740px;
-         margin: 0 auto;
-         padding: 3rem 2rem 6rem;
-      }
-      .admin-header {
-         border-bottom: 1px solid #e8e8e8;
-         padding-bottom: 1.2rem;
-         margin-bottom: 2.5rem;
-      }
-      .admin-header h1 {
-         font-family: 'Elms Sans', sans-serif;
-         font-size: 1.4rem;
-         font-weight: 600;
-         margin: 0 0 4px;
-         letter-spacing: -0.01em;
-      }
-      .admin-header p {
-         font-size: 0.85rem;
-         color: rgba(0,0,0,0.42);
-         margin: 0;
-      }
-      .admin-back {
-         font-size: 0.82rem;
-         color: #0A3055;
-         text-decoration: none;
-         display: inline-block;
-         margin-bottom: 1.4rem;
-      }
+      body { font-family: 'Raleway', sans-serif; color: #111; background: #fafafa; margin: 0; padding: 0; }
+      .admin-wrap { max-width: 780px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+      .admin-header { border-bottom: 1px solid #e8e8e8; padding-bottom: 1.2rem; margin-bottom: 2.5rem; }
+      .admin-header h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .admin-header p { font-size: 0.85rem; color: rgba(0,0,0,0.42); margin: 0; }
+      .admin-back { font-size: 0.82rem; color: #0A3055; text-decoration: none; display: inline-block; margin-bottom: 1.4rem; }
       .admin-back:hover { text-decoration: underline; }
 
-      /* Token setup */
-      .token-bar {
-         background: #fff;
-         border: 1px solid #e8e8e8;
-         padding: 1rem 1.2rem;
-         margin-bottom: 2rem;
-         display: flex;
-         align-items: center;
-         gap: 10px;
-      }
+      .token-bar { background: #fff; border: 1px solid #e8e8e8; padding: 1rem 1.2rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; }
       .token-bar.saved { background: rgba(10,48,85,0.04); border-color: rgba(10,48,85,0.2); }
-      .token-bar label {
-         font-size: 0.78rem;
-         text-transform: uppercase;
-         letter-spacing: 0.1em;
-         color: rgba(0,0,0,0.38);
-         white-space: nowrap;
-      }
-      .token-bar input {
-         flex: 1;
-         border: none;
-         background: transparent;
-         font-family: 'Courier New', monospace;
-         font-size: 0.85rem;
-         color: #111;
-         outline: none;
-      }
-      .token-bar button {
-         font-family: 'Raleway', sans-serif;
-         font-size: 0.78rem;
-         font-weight: 600;
-         text-transform: uppercase;
-         letter-spacing: 0.08em;
-         background: #0A3055;
-         color: #fff;
-         border: none;
-         padding: 5px 14px;
-         cursor: pointer;
-         white-space: nowrap;
-      }
+      .token-bar label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(0,0,0,0.38); white-space: nowrap; }
+      .token-bar input { flex: 1; border: none; background: transparent; font-size: 0.85rem; color: #111; outline: none; font-family: monospace; }
+      .token-bar button { font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; background: #0A3055; color: #fff; border: none; padding: 5px 14px; cursor: pointer; white-space: nowrap; }
       .token-bar button:hover { background: #0c3d6e; }
-      #tokenStatus {
-         font-size: 0.78rem;
-         color: rgba(0,0,0,0.38);
-         margin-left: 4px;
-         white-space: nowrap;
-      }
+      #tokenStatus { font-size: 0.78rem; color: rgba(0,0,0,0.38); margin-left: 4px; white-space: nowrap; }
 
-      /* Section blocks */
-      .admin-section {
-         background: #fff;
-         border: 1px solid #e8e8e8;
-         margin-bottom: 2rem;
-      }
-      .admin-section-header {
-         padding: 0.9rem 1.2rem;
-         border-bottom: 1px solid #f0f0f0;
-         display: flex;
-         align-items: center;
-         justify-content: space-between;
-      }
-      .admin-section-title {
-         font-family: 'Elms Sans', sans-serif;
-         font-size: 1rem;
-         font-weight: 600;
-         margin: 0;
-      }
+      .admin-section { background: #fff; border: 1px solid #e8e8e8; margin-bottom: 2rem; }
+      .admin-section-header { padding: 0.9rem 1.2rem; border-bottom: 1px solid #f0f0f0; }
+      .admin-section-title { font-size: 1rem; font-weight: 600; margin: 0; }
       .admin-section-body { padding: 1.2rem; }
 
-      /* Form fields */
       .field { margin-bottom: 1rem; }
       .field:last-child { margin-bottom: 0; }
-      .field label {
-         display: block;
-         font-size: 0.72rem;
-         text-transform: uppercase;
-         letter-spacing: 0.1em;
-         color: rgba(0,0,0,0.38);
-         margin-bottom: 5px;
-      }
-      .field input,
-      .field textarea,
-      .field select {
-         width: 100%;
-         border: 1px solid #e0e0e0;
-         padding: 7px 10px;
-         font-family: 'Raleway', sans-serif;
-         font-size: 0.92rem;
-         color: #111;
-         background: #fafafa;
-         outline: none;
-         transition: border-color 0.15s;
-      }
-      .field input:focus,
-      .field textarea:focus,
-      .field select:focus { border-color: #0A3055; background: #fff; }
+      .field label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(0,0,0,0.38); margin-bottom: 5px; }
+      .field input, .field textarea, .field select { width: 100%; border: 1px solid #e0e0e0; padding: 7px 10px; font-family: 'Raleway', sans-serif; font-size: 0.92rem; color: #111; background: #fafafa; outline: none; transition: border-color 0.15s; }
+      .field input:focus, .field textarea:focus, .field select:focus { border-color: #0A3055; background: #fff; }
       .field textarea { min-height: 80px; resize: vertical; }
       .field-row { display: flex; gap: 12px; }
       .field-row .field { flex: 1; }
+      .field-check { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; font-size: 0.88rem; color: #333; }
+      .field-check input[type=checkbox] { width: auto; }
 
-      /* Buttons */
-      .btn {
-         font-family: 'Raleway', sans-serif;
-         font-size: 0.82rem;
-         font-weight: 600;
-         text-transform: uppercase;
-         letter-spacing: 0.08em;
-         border: none;
-         padding: 8px 20px;
-         cursor: pointer;
-         transition: background 0.15s;
-      }
+      .btn { font-family: 'Raleway', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; border: none; padding: 8px 20px; cursor: pointer; transition: background 0.15s; }
       .btn-primary { background: #0A3055; color: #fff; }
       .btn-primary:hover { background: #0c3d6e; }
       .btn-primary:disabled { background: rgba(10,48,85,0.3); cursor: not-allowed; }
       .btn-danger { background: transparent; color: rgba(0,0,0,0.35); border: 1px solid #e8e8e8; font-size: 0.72rem; padding: 4px 10px; }
       .btn-danger:hover { color: #c0392b; border-color: #c0392b; }
 
-      /* Status message */
-      .status {
-         font-size: 0.82rem;
-         padding: 8px 12px;
-         margin-top: 10px;
-         display: none;
-      }
+      .status { font-size: 0.82rem; padding: 8px 12px; margin-top: 10px; display: none; }
       .status.success { background: rgba(39,201,63,0.1); color: #1a7a2a; border: 1px solid rgba(39,201,63,0.3); }
       .status.error { background: rgba(192,57,43,0.08); color: #c0392b; border: 1px solid rgba(192,57,43,0.2); }
       .status.show { display: block; }
 
-      /* Current items list */
       .items-list { margin-top: 1.2rem; border-top: 1px solid #f0f0f0; }
-      .items-list-item {
-         display: flex;
-         align-items: baseline;
-         gap: 12px;
-         padding: 10px 0;
-         border-bottom: 1px solid #f0f0f0;
-         font-size: 0.88rem;
-      }
+      .items-list-item { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.88rem; }
       .items-list-item:last-child { border-bottom: none; }
-      .items-list-year {
-         font-size: 0.72rem;
-         text-transform: uppercase;
-         letter-spacing: 0.08em;
-         color: rgba(0,0,0,0.35);
-         min-width: 32px;
-         flex-shrink: 0;
-      }
+      .items-list-year { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(0,0,0,0.35); min-width: 32px; flex-shrink: 0; }
       .items-list-text { flex: 1; color: #333; }
-      .items-loading { font-size: 0.85rem; color: rgba(0,0,0,0.35); padding: 0.5rem 0; }
+      .items-list-sub { font-size: 0.78rem; color: rgba(0,0,0,0.42); margin-top: 2px; }
+      .items-loading { font-size: 0.85rem; color: rgba(0,0,0,0.35); padding: 0.5rem 0; margin: 0; }
+
+      .section-divider { border: none; border-top: 1px solid #f0f0f0; margin: 1.2rem 0; }
    </style>
 </head>
 <body>
@@ -209,19 +73,16 @@
       <p>Writes directly to <code>adityakhuntia/khuntia</code> on branch <code>gh-pages</code> via GitHub API.</p>
    </div>
 
-   <!-- Token -->
    <div class="token-bar" id="tokenBar">
       <label>GitHub PAT</label>
-      <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+      <input type="password" id="tokenInput" placeholder="github_pat_…" />
       <button onclick="saveToken()">Save</button>
       <span id="tokenStatus"></span>
    </div>
 
-   <!-- News section -->
+   <!-- ===== NEWS ===== -->
    <div class="admin-section">
-      <div class="admin-section-header">
-         <p class="admin-section-title">News</p>
-      </div>
+      <div class="admin-section-header"><p class="admin-section-title">News</p></div>
       <div class="admin-section-body">
          <div class="field-row">
             <div class="field" style="max-width:90px">
@@ -229,20 +90,219 @@
                <input type="text" id="newsYear" placeholder="2026" maxlength="4" />
             </div>
             <div class="field">
-               <label>Headline <span style="color:rgba(0,0,0,0.3);font-size:0.9em">(HTML allowed for links)</span></label>
+               <label>Headline <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(HTML allowed for links)</span></label>
                <input type="text" id="newsHeadline" placeholder="Something happened." />
             </div>
          </div>
          <div class="field">
-            <label>Detail <span style="color:rgba(0,0,0,0.3);font-size:0.9em">(optional — leave blank for no expand)</span></label>
+            <label>Detail <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(optional)</span></label>
             <textarea id="newsDetail" placeholder="Longer description shown on expand…"></textarea>
          </div>
          <button class="btn btn-primary" id="newsSubmit" onclick="addNewsItem()">Add to Top</button>
          <div class="status" id="newsStatus"></div>
+         <div class="items-list" id="newsList"><p class="items-loading">Loading…</p></div>
+      </div>
+   </div>
 
-         <div class="items-list" id="newsList">
-            <p class="items-loading">Loading current items…</p>
+   <!-- ===== PUBLICATIONS ===== -->
+   <div class="admin-section">
+      <div class="admin-section-header"><p class="admin-section-title">Publications</p></div>
+      <div class="admin-section-body">
+         <div class="field-row">
+            <div class="field" style="max-width:90px">
+               <label>Year</label>
+               <input type="text" id="pubYear" placeholder="2025" maxlength="4" />
+            </div>
+            <div class="field">
+               <label>Title</label>
+               <input type="text" id="pubTitle" placeholder="Paper title" />
+            </div>
          </div>
+         <div class="field">
+            <label>Authors <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(use &lt;b&gt;Your Name&lt;/b&gt; for bold)</span></label>
+            <input type="text" id="pubAuthors" placeholder="Author One, <b>Aditya Khuntia</b>" />
+         </div>
+         <div class="field-row">
+            <div class="field">
+               <label>Venue</label>
+               <input type="text" id="pubVenue" placeholder="NeurIPS '25" />
+            </div>
+            <div class="field">
+               <label>Award <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(optional)</span></label>
+               <input type="text" id="pubAward" placeholder="Best Paper Award" />
+            </div>
+         </div>
+         <div class="field-row">
+            <div class="field">
+               <label>Link URL</label>
+               <input type="text" id="pubLinkUrl" placeholder="assets/publications/paper.pdf or https://arxiv.org/…" />
+            </div>
+            <div class="field" style="max-width:110px">
+               <label>Link Label</label>
+               <input type="text" id="pubLinkLabel" placeholder="pdf" />
+            </div>
+         </div>
+         <div class="field-check">
+            <input type="checkbox" id="pubSelected" checked />
+            <label style="display:inline;font-size:0.88rem;text-transform:none;letter-spacing:0;color:#333">Show in Selected tab</label>
+         </div>
+         <button class="btn btn-primary" id="pubSubmit" onclick="addPublication()">Add Publication</button>
+         <div class="status" id="pubStatus"></div>
+         <div class="items-list" id="pubList"><p class="items-loading">Loading…</p></div>
+      </div>
+   </div>
+
+   <!-- ===== PROJECTS ===== -->
+   <div class="admin-section">
+      <div class="admin-section-header"><p class="admin-section-title">Projects</p></div>
+      <div class="admin-section-body">
+         <div class="field-row">
+            <div class="field" style="max-width:90px">
+               <label>Year</label>
+               <input type="text" id="projYear" placeholder="2025" maxlength="4" />
+            </div>
+            <div class="field">
+               <label>Title</label>
+               <input type="text" id="projTitle" placeholder="Project Name: Subtitle" />
+            </div>
+         </div>
+         <div class="field">
+            <label>Byline <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(shown on card)</span></label>
+            <input type="text" id="projByline" placeholder="One-line hook for the card." />
+         </div>
+         <div class="field">
+            <label>Description <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(shown in list)</span></label>
+            <textarea id="projDesc" style="min-height:60px" placeholder="Slightly longer description for the list view."></textarea>
+         </div>
+         <div class="field-row">
+            <div class="field">
+               <label>Image Path</label>
+               <input type="text" id="projImage" placeholder="assets/projects/myproject/cover.jpg" />
+            </div>
+            <div class="field">
+               <label>Link URL</label>
+               <input type="text" id="projLink" placeholder="projects/myproject.html" />
+            </div>
+         </div>
+         <div class="field-row">
+            <div class="field">
+               <label>Tags <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(comma-separated slugs)</span></label>
+               <input type="text" id="projTags" placeholder="ai, nlp, python" />
+            </div>
+            <div class="field">
+               <label>Tag Labels <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(display names)</span></label>
+               <input type="text" id="projTagLabels" placeholder="AI, NLP, Python" />
+            </div>
+         </div>
+         <div class="field-check">
+            <input type="checkbox" id="projSelected" checked />
+            <label style="display:inline;font-size:0.88rem;text-transform:none;letter-spacing:0;color:#333">Show in Selected cards</label>
+         </div>
+         <button class="btn btn-primary" id="projSubmit" onclick="addProject()">Add Project</button>
+         <div class="status" id="projStatus"></div>
+         <div class="items-list" id="projList"><p class="items-loading">Loading…</p></div>
+      </div>
+   </div>
+
+   <!-- ===== RESOURCES ===== -->
+   <div class="admin-section">
+      <div class="admin-section-header"><p class="admin-section-title">Resources</p></div>
+      <div class="admin-section-body">
+         <div class="field-row">
+            <div class="field">
+               <label>Topic</label>
+               <select id="resTopicSelect">
+                  <option value="ai">AI &amp; LLM</option>
+                  <option value="maths">Mathematics</option>
+                  <option value="finance">Finance</option>
+                  <option value="cs">Computer Science</option>
+                  <option value="misc">Miscellaneous</option>
+               </select>
+            </div>
+            <div class="field">
+               <label>Type</label>
+               <select id="resTypeSelect" onchange="autoSetResIcon(this.value)">
+                  <option value="video">Video</option>
+                  <option value="notes">Notes / Paper</option>
+                  <option value="reading">Reading List</option>
+                  <option value="tool">Tool</option>
+                  <option value="code">Code</option>
+               </select>
+            </div>
+            <div class="field" style="max-width:160px">
+               <label>Icon <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(FA class)</span></label>
+               <input type="text" id="resIcon" placeholder="fa-youtube-play" />
+            </div>
+         </div>
+         <div class="field">
+            <label>Title</label>
+            <input type="text" id="resTitle" placeholder="Resource title" />
+         </div>
+         <div class="field">
+            <label>URL</label>
+            <input type="text" id="resUrl" placeholder="https://…" />
+         </div>
+         <div class="field">
+            <label>Meta Label <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(shown below title, e.g. "Video · AI &amp; LLM")</span></label>
+            <input type="text" id="resMetaLabel" placeholder="Video &amp;nbsp;&amp;middot;&amp;nbsp; AI &amp;amp; LLM" />
+         </div>
+         <div class="field">
+            <label>Description</label>
+            <textarea id="resDesc" placeholder="Why this is worth reading/watching."></textarea>
+         </div>
+         <button class="btn btn-primary" id="resSubmit" onclick="addResource()">Add Resource</button>
+         <div class="status" id="resStatus"></div>
+         <div class="items-list" id="resList"><p class="items-loading">Loading…</p></div>
+      </div>
+   </div>
+
+   <!-- ===== BLOG POSTS ===== -->
+   <div class="admin-section">
+      <div class="admin-section-header"><p class="admin-section-title">Blog Posts</p></div>
+      <div class="admin-section-body">
+         <div class="field">
+            <label>Title</label>
+            <input type="text" id="postTitle" placeholder="Post title" />
+         </div>
+         <div class="field-row">
+            <div class="field">
+               <label>Display Date</label>
+               <input type="text" id="postDate" placeholder="January 15, 2026" />
+            </div>
+            <div class="field">
+               <label>Sort Date</label>
+               <input type="text" id="postDateSort" placeholder="2026-01-15" />
+            </div>
+         </div>
+         <div class="field-row">
+            <div class="field">
+               <label>Tags <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(comma-separated)</span></label>
+               <input type="text" id="postTags" placeholder="maths, physics" />
+            </div>
+            <div class="field">
+               <label>Post URL</label>
+               <input type="text" id="postUrl" placeholder="posts/my-post.html" />
+            </div>
+         </div>
+         <div class="field">
+            <label>Thumbnail URL <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(large, for card — ?w=600)</span></label>
+            <input type="text" id="postThumb" placeholder="https://images.unsplash.com/…?w=600" />
+         </div>
+         <div class="field">
+            <label>Thumbnail URL <span style="font-weight:400;text-transform:none;letter-spacing:0;color:rgba(0,0,0,0.3)">(small, for list — ?w=300)</span></label>
+            <input type="text" id="postThumbSmall" placeholder="https://images.unsplash.com/…?w=300" />
+         </div>
+         <div class="field">
+            <label>Excerpt</label>
+            <textarea id="postExcerpt" placeholder="Short summary shown in the list view."></textarea>
+         </div>
+         <div class="field-check">
+            <input type="checkbox" id="postStarred" />
+            <label style="display:inline;font-size:0.88rem;text-transform:none;letter-spacing:0;color:#333">★ Starred (shows in Picks tab)</label>
+         </div>
+         <button class="btn btn-primary" id="postSubmit" onclick="addPost()">Add Post</button>
+         <div class="status" id="postStatus"></div>
+         <div class="items-list" id="postList"><p class="items-loading">Loading…</p></div>
       </div>
    </div>
 
@@ -253,16 +313,10 @@
    const REPO  = 'khuntia';
    const BRANCH = 'gh-pages';
 
-   function toBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-   }
-   function fromBase64(str) {
-      return decodeURIComponent(escape(atob(str)));
-   }
+   function toBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
+   function fromBase64(str) { return decodeURIComponent(escape(atob(str))); }
+   function getToken() { return localStorage.getItem('admin_gh_token') || ''; }
 
-   function getToken() {
-      return localStorage.getItem('admin_gh_token') || '';
-   }
    function saveToken() {
       var t = document.getElementById('tokenInput').value.trim();
       if (!t) return;
@@ -270,7 +324,7 @@
       document.getElementById('tokenInput').value = '••••••••••••••••••••';
       document.getElementById('tokenStatus').textContent = 'Saved ✓';
       document.getElementById('tokenBar').classList.add('saved');
-      loadNewsList();
+      loadAllLists();
    }
 
    async function ghGet(path) {
@@ -284,17 +338,10 @@
    async function ghPut(path, sha, content, message) {
       var res = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
          method: 'PUT',
-         headers: {
-            'Authorization': 'token ' + getToken(),
-            'Accept': 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-         },
+         headers: { 'Authorization': 'token ' + getToken(), 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
          body: JSON.stringify({ message: message, content: toBase64(content), sha: sha, branch: BRANCH })
       });
-      if (!res.ok) {
-         var body = await res.json();
-         throw new Error(body.message || 'PUT failed: ' + res.status);
-      }
+      if (!res.ok) { var b = await res.json(); throw new Error(b.message || 'PUT failed: ' + res.status); }
       return res.json();
    }
 
@@ -305,76 +352,264 @@
       if (type === 'success') setTimeout(function() { el.classList.remove('show'); }, 4000);
    }
 
-   async function loadNewsList() {
-      var list = document.getElementById('newsList');
+   function disableBtn(id, label) {
+      var btn = document.getElementById(id);
+      btn.disabled = true; btn.textContent = label || 'Saving…';
+      return btn;
+   }
+   function enableBtn(btn, label) { btn.disabled = false; btn.textContent = label; }
+
+   async function genericLoadList(dataFile, listId, renderFn) {
+      var list = document.getElementById(listId);
       if (!getToken()) { list.innerHTML = '<p class="items-loading">Enter your GitHub PAT above to load items.</p>'; return; }
       list.innerHTML = '<p class="items-loading">Loading…</p>';
       try {
-         var file = await ghGet('data/news.json');
+         var file = await ghGet(dataFile);
          var items = JSON.parse(fromBase64(file.content));
-         list.innerHTML = items.map(function(item, i) {
-            return '<div class="items-list-item">' +
-               '<span class="items-list-year">' + item.year + '</span>' +
-               '<span class="items-list-text">' + item.headline + '</span>' +
-               '<button class="btn btn-danger" onclick="deleteNewsItem(' + i + ')">Remove</button>' +
-               '</div>';
-         }).join('');
+         list.innerHTML = items.length ? items.map(renderFn).join('') : '<p class="items-loading">No items yet.</p>';
       } catch(e) {
          list.innerHTML = '<p class="items-loading" style="color:#c0392b">' + e.message + '</p>';
       }
    }
 
+   async function genericDelete(dataFile, index, statusId, loadFn, commitMsgFn) {
+      if (!confirm('Remove this item?')) return;
+      try {
+         var file = await ghGet(dataFile);
+         var items = JSON.parse(fromBase64(file.content));
+         var removed = items.splice(index, 1)[0];
+         await ghPut(dataFile, file.sha, JSON.stringify(items, null, 2), commitMsgFn(removed));
+         showStatus(statusId, 'success', 'Removed. GitHub Pages will update in ~30 seconds.');
+         loadFn();
+      } catch(e) {
+         showStatus(statusId, 'error', e.message);
+      }
+   }
+
+   /* ---- NEWS ---- */
+   function renderNewsItem(item, i) {
+      return '<div class="items-list-item">' +
+         '<span class="items-list-year">' + item.year + '</span>' +
+         '<span class="items-list-text">' + item.headline + '</span>' +
+         '<button class="btn btn-danger" onclick="deleteNews(' + i + ')">Remove</button></div>';
+   }
+   function loadNewsList() { genericLoadList('data/news.json', 'newsList', renderNewsItem); }
+
    async function addNewsItem() {
-      var year     = document.getElementById('newsYear').value.trim();
+      var year = document.getElementById('newsYear').value.trim();
       var headline = document.getElementById('newsHeadline').value.trim();
-      var detail   = document.getElementById('newsDetail').value.trim();
+      var detail = document.getElementById('newsDetail').value.trim();
       if (!year || !headline) { showStatus('newsStatus', 'error', 'Year and headline are required.'); return; }
       if (!getToken()) { showStatus('newsStatus', 'error', 'No GitHub token saved.'); return; }
-      var btn = document.getElementById('newsSubmit');
-      btn.disabled = true;
-      btn.textContent = 'Saving…';
+      var btn = disableBtn('newsSubmit');
       try {
-         var file  = await ghGet('data/news.json');
+         var file = await ghGet('data/news.json');
          var items = JSON.parse(fromBase64(file.content));
-         var newItem = { year: year, headline: headline, hasDetail: !!detail };
+         var newItem = { year, headline, hasDetail: !!detail };
          if (detail) newItem.detail = detail;
          items.unshift(newItem);
          await ghPut('data/news.json', file.sha, JSON.stringify(items, null, 2), 'Add news item: ' + year + ' — ' + headline.replace(/<[^>]+>/g, ''));
          showStatus('newsStatus', 'success', 'Added! GitHub Pages will update in ~30 seconds.');
-         document.getElementById('newsYear').value = '';
-         document.getElementById('newsHeadline').value = '';
-         document.getElementById('newsDetail').value = '';
+         ['newsYear','newsHeadline','newsDetail'].forEach(function(id) { document.getElementById(id).value = ''; });
          loadNewsList();
-      } catch(e) {
-         showStatus('newsStatus', 'error', e.message);
-      }
-      btn.disabled = false;
-      btn.textContent = 'Add to Top';
+      } catch(e) { showStatus('newsStatus', 'error', e.message); }
+      enableBtn(btn, 'Add to Top');
    }
 
-   async function deleteNewsItem(index) {
-      if (!confirm('Remove this item?')) return;
+   function deleteNews(i) {
+      genericDelete('data/news.json', i, 'newsStatus', loadNewsList, function(r) { return 'Remove news item: ' + r.year; });
+   }
+
+   /* ---- PUBLICATIONS ---- */
+   function renderPubItem(item, i) {
+      return '<div class="items-list-item">' +
+         '<span class="items-list-year">' + item.year + '</span>' +
+         '<span class="items-list-text"><span>' + item.title + '</span>' +
+         '<div class="items-list-sub">' + item.venue + (item.selected ? ' &nbsp;·&nbsp; <b>Selected</b>' : '') + '</div></span>' +
+         '<button class="btn btn-danger" onclick="deletePub(' + i + ')">Remove</button></div>';
+   }
+   function loadPubList() { genericLoadList('data/publications.json', 'pubList', renderPubItem); }
+
+   async function addPublication() {
+      var year = document.getElementById('pubYear').value.trim();
+      var title = document.getElementById('pubTitle').value.trim();
+      var authors = document.getElementById('pubAuthors').value.trim();
+      var venue = document.getElementById('pubVenue').value.trim();
+      var award = document.getElementById('pubAward').value.trim();
+      var linkUrl = document.getElementById('pubLinkUrl').value.trim();
+      var linkLabel = document.getElementById('pubLinkLabel').value.trim() || 'pdf';
+      var selected = document.getElementById('pubSelected').checked;
+      if (!year || !title || !authors || !venue || !linkUrl) { showStatus('pubStatus', 'error', 'Year, title, authors, venue, and link are required.'); return; }
+      if (!getToken()) { showStatus('pubStatus', 'error', 'No GitHub token saved.'); return; }
+      var btn = disableBtn('pubSubmit');
       try {
-         var file  = await ghGet('data/news.json');
+         var file = await ghGet('data/publications.json');
          var items = JSON.parse(fromBase64(file.content));
-         var removed = items.splice(index, 1)[0];
-         await ghPut('data/news.json', file.sha, JSON.stringify(items, null, 2), 'Remove news item: ' + removed.year);
-         showStatus('newsStatus', 'success', 'Removed. GitHub Pages will update in ~30 seconds.');
-         loadNewsList();
-      } catch(e) {
-         showStatus('newsStatus', 'error', e.message);
-      }
+         var newItem = { year, title, authors, venue, links: [{ label: linkLabel, url: linkUrl }], selected };
+         if (award) newItem.award = award;
+         items.unshift(newItem);
+         await ghPut('data/publications.json', file.sha, JSON.stringify(items, null, 2), 'Add publication: ' + year + ' — ' + title);
+         showStatus('pubStatus', 'success', 'Added! GitHub Pages will update in ~30 seconds.');
+         ['pubYear','pubTitle','pubAuthors','pubVenue','pubAward','pubLinkUrl','pubLinkLabel'].forEach(function(id) { document.getElementById(id).value = ''; });
+         document.getElementById('pubSelected').checked = true;
+         loadPubList();
+      } catch(e) { showStatus('pubStatus', 'error', e.message); }
+      enableBtn(btn, 'Add Publication');
    }
 
-   // Init
+   function deletePub(i) {
+      genericDelete('data/publications.json', i, 'pubStatus', loadPubList, function(r) { return 'Remove publication: ' + r.year + ' — ' + r.title; });
+   }
+
+   /* ---- PROJECTS ---- */
+   function renderProjItem(item, i) {
+      return '<div class="items-list-item">' +
+         '<span class="items-list-year">' + item.year + '</span>' +
+         '<span class="items-list-text"><span>' + item.title + '</span>' +
+         '<div class="items-list-sub">' + item.tags.join(', ') + (item.selected ? ' &nbsp;·&nbsp; <b>Selected</b>' : '') + '</div></span>' +
+         '<button class="btn btn-danger" onclick="deleteProj(' + i + ')">Remove</button></div>';
+   }
+   function loadProjList() { genericLoadList('data/projects.json', 'projList', renderProjItem); }
+
+   async function addProject() {
+      var year = document.getElementById('projYear').value.trim();
+      var title = document.getElementById('projTitle').value.trim();
+      var byline = document.getElementById('projByline').value.trim();
+      var description = document.getElementById('projDesc').value.trim();
+      var image = document.getElementById('projImage').value.trim();
+      var link = document.getElementById('projLink').value.trim();
+      var tagsRaw = document.getElementById('projTags').value.trim();
+      var tagLabelsRaw = document.getElementById('projTagLabels').value.trim();
+      var selected = document.getElementById('projSelected').checked;
+      if (!year || !title || !byline) { showStatus('projStatus', 'error', 'Year, title, and byline are required.'); return; }
+      if (!getToken()) { showStatus('projStatus', 'error', 'No GitHub token saved.'); return; }
+      var tags = tagsRaw ? tagsRaw.split(',').map(function(t) { return t.trim().toLowerCase(); }) : [];
+      var tagLabels = tagLabelsRaw ? tagLabelsRaw.split(',').map(function(t) { return t.trim(); }) : tags;
+      var btn = disableBtn('projSubmit');
+      try {
+         var file = await ghGet('data/projects.json');
+         var items = JSON.parse(fromBase64(file.content));
+         items.unshift({ id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), year, title, byline, description: description || byline, image: image || '', link: link || '#', tags, tagLabels, selected });
+         await ghPut('data/projects.json', file.sha, JSON.stringify(items, null, 2), 'Add project: ' + title);
+         showStatus('projStatus', 'success', 'Added! GitHub Pages will update in ~30 seconds.');
+         ['projYear','projTitle','projByline','projDesc','projImage','projLink','projTags','projTagLabels'].forEach(function(id) { document.getElementById(id).value = ''; });
+         document.getElementById('projSelected').checked = true;
+         loadProjList();
+      } catch(e) { showStatus('projStatus', 'error', e.message); }
+      enableBtn(btn, 'Add Project');
+   }
+
+   function deleteProj(i) {
+      genericDelete('data/projects.json', i, 'projStatus', loadProjList, function(r) { return 'Remove project: ' + r.title; });
+   }
+
+   /* ---- RESOURCES ---- */
+   var typeIconMap = { video: 'fa-youtube-play', notes: 'fa-file-text-o', reading: 'fa-book', tool: 'fa-wrench', code: 'fa-code' };
+   function autoSetResIcon(type) {
+      var icon = typeIconMap[type] || 'fa-link';
+      document.getElementById('resIcon').value = icon;
+   }
+
+   function renderResItem(item, i) {
+      return '<div class="items-list-item">' +
+         '<span class="items-list-year" style="min-width:48px">' + item.type + '</span>' +
+         '<span class="items-list-text"><span>' + item.title + '</span>' +
+         '<div class="items-list-sub">' + item.topic + '</div></span>' +
+         '<button class="btn btn-danger" onclick="deleteRes(' + i + ')">Remove</button></div>';
+   }
+   function loadResList() { genericLoadList('data/resources.json', 'resList', renderResItem); }
+
+   async function addResource() {
+      var topic = document.getElementById('resTopicSelect').value;
+      var type = document.getElementById('resTypeSelect').value;
+      var icon = document.getElementById('resIcon').value.trim() || typeIconMap[type] || 'fa-link';
+      var title = document.getElementById('resTitle').value.trim();
+      var url = document.getElementById('resUrl').value.trim();
+      var metaLabel = document.getElementById('resMetaLabel').value.trim();
+      var description = document.getElementById('resDesc').value.trim();
+      if (!title || !url || !metaLabel || !description) { showStatus('resStatus', 'error', 'Title, URL, meta label, and description are required.'); return; }
+      if (!getToken()) { showStatus('resStatus', 'error', 'No GitHub token saved.'); return; }
+      var btn = disableBtn('resSubmit');
+      try {
+         var file = await ghGet('data/resources.json');
+         var items = JSON.parse(fromBase64(file.content));
+         items.push({ topic, type, icon, title, url, metaLabel, description });
+         await ghPut('data/resources.json', file.sha, JSON.stringify(items, null, 2), 'Add resource: ' + title);
+         showStatus('resStatus', 'success', 'Added! GitHub Pages will update in ~30 seconds.');
+         ['resTitle','resUrl','resMetaLabel','resDesc','resIcon'].forEach(function(id) { document.getElementById(id).value = ''; });
+         loadResList();
+      } catch(e) { showStatus('resStatus', 'error', e.message); }
+      enableBtn(btn, 'Add Resource');
+   }
+
+   function deleteRes(i) {
+      genericDelete('data/resources.json', i, 'resStatus', loadResList, function(r) { return 'Remove resource: ' + r.title; });
+   }
+
+   /* ---- BLOG POSTS ---- */
+   function renderPostItem(item, i) {
+      return '<div class="items-list-item">' +
+         '<span class="items-list-year">' + item.dateSort.slice(0,4) + '</span>' +
+         '<span class="items-list-text"><span>' + item.title + (item.starred ? ' ★' : '') + '</span>' +
+         '<div class="items-list-sub">' + item.tags.join(', ') + '</div></span>' +
+         '<button class="btn btn-danger" onclick="deletePost(' + i + ')">Remove</button></div>';
+   }
+   function loadPostList() { genericLoadList('data/posts.json', 'postList', renderPostItem); }
+
+   async function addPost() {
+      var title = document.getElementById('postTitle').value.trim();
+      var date = document.getElementById('postDate').value.trim();
+      var dateSort = document.getElementById('postDateSort').value.trim();
+      var tagsRaw = document.getElementById('postTags').value.trim();
+      var url = document.getElementById('postUrl').value.trim() || '#';
+      var thumb = document.getElementById('postThumb').value.trim();
+      var thumbSmall = document.getElementById('postThumbSmall').value.trim();
+      var excerpt = document.getElementById('postExcerpt').value.trim();
+      var starred = document.getElementById('postStarred').checked;
+      if (!title || !date || !dateSort || !excerpt) { showStatus('postStatus', 'error', 'Title, dates, and excerpt are required.'); return; }
+      if (!getToken()) { showStatus('postStatus', 'error', 'No GitHub token saved.'); return; }
+      var tags = tagsRaw ? tagsRaw.split(',').map(function(t) { return t.trim().toLowerCase(); }) : [];
+      var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      var btn = disableBtn('postSubmit');
+      try {
+         var file = await ghGet('data/posts.json');
+         var items = JSON.parse(fromBase64(file.content));
+         items.unshift({ slug, title, date, dateSort, tags, starred, thumb: thumb || '', thumbSmall: thumbSmall || thumb || '', excerpt, url });
+         await ghPut('data/posts.json', file.sha, JSON.stringify(items, null, 2), 'Add post: ' + title);
+         showStatus('postStatus', 'success', 'Added! GitHub Pages will update in ~30 seconds.');
+         ['postTitle','postDate','postDateSort','postTags','postUrl','postThumb','postThumbSmall','postExcerpt'].forEach(function(id) { document.getElementById(id).value = ''; });
+         document.getElementById('postStarred').checked = false;
+         loadPostList();
+      } catch(e) { showStatus('postStatus', 'error', e.message); }
+      enableBtn(btn, 'Add Post');
+   }
+
+   function deletePost(i) {
+      genericDelete('data/posts.json', i, 'postStatus', loadPostList, function(r) { return 'Remove post: ' + r.title; });
+   }
+
+   /* ---- INIT ---- */
+   function loadAllLists() {
+      loadNewsList();
+      loadPubList();
+      loadProjList();
+      loadResList();
+      loadPostList();
+   }
+
    (function() {
       var saved = getToken();
       if (saved) {
          document.getElementById('tokenInput').value = '••••••••••••••••••••';
          document.getElementById('tokenStatus').textContent = 'Token loaded ✓';
          document.getElementById('tokenBar').classList.add('saved');
-         loadNewsList();
+         loadAllLists();
+      } else {
+         ['newsList','pubList','projList','resList','postList'].forEach(function(id) {
+            document.getElementById(id).innerHTML = '<p class="items-loading">Enter your GitHub PAT above to load items.</p>';
+         });
       }
+      autoSetResIcon('video');
    })();
 </script>
 </body>

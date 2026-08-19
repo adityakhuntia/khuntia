@@ -178,36 +178,32 @@
             <li><div class="button" data-ref="#papers-all">All</div></li>
          </ul>
          <div class="tab-content">
-            <div class="tab-pane active" id="papers-selected">
-               <div class="paper">
-                  <span class="paper-year">2022</span>
-                  <div class="paper-body">
-                     <p class="title"><a href="assets/publications/EXPRESSIFY_CIASC_2021.pdf" target="_blank">Expressify: Connecting through global phrases, idioms, culture, and heritage</a></p>
-                     <p class="paper-authors">Divyaansh Seth, <b>Aditya Khuntia</b></p>
-                     <p class="paper-venue">CIASC '22</p>
-                     <p class="paper-award">CSIR Innovation Award for School Children</p>
-                     <div class="paper-links">
-                        <a href="assets/publications/EXPRESSIFY_CIASC_2021.pdf" target="_blank">[pdf]</a>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="tab-pane" id="papers-all">
-               <div class="paper">
-                  <span class="paper-year">2022</span>
-                  <div class="paper-body">
-                     <p class="title"><a href="assets/publications/EXPRESSIFY_CIASC_2021.pdf" target="_blank">Expressify: Connecting through global phrases, idioms, culture, and heritage</a></p>
-                     <p class="paper-authors">Divyaansh Seth, <b>Aditya Khuntia</b></p>
-                     <p class="paper-venue">CIASC '22</p>
-                     <p class="paper-award">CSIR Innovation Award for School Children</p>
-                     <div class="paper-links">
-                        <a href="assets/publications/EXPRESSIFY_CIASC_2021.pdf" target="_blank">[pdf]</a>
-                     </div>
-                  </div>
-               </div>
-            </div>
+            <div class="tab-pane active" id="papers-selected"></div>
+            <div class="tab-pane" id="papers-all"></div>
          </div>
       </div>
+      <script>
+         function paperHtml(p) {
+            var linksHtml = p.links.map(function(l) {
+               return '<a href="' + l.url + '" target="_blank">[' + l.label + ']</a>';
+            }).join(' ');
+            return '<div class="paper">' +
+               '<span class="paper-year">' + p.year + '</span>' +
+               '<div class="paper-body">' +
+               '<p class="title"><a href="' + p.links[0].url + '" target="_blank">' + p.title + '</a></p>' +
+               '<p class="paper-authors">' + p.authors + '</p>' +
+               '<p class="paper-venue">' + p.venue + '</p>' +
+               (p.award ? '<p class="paper-award">' + p.award + '</p>' : '') +
+               '<div class="paper-links">' + linksHtml + '</div>' +
+               '</div></div>';
+         }
+         fetch('data/publications.json')
+            .then(function(r) { return r.json(); })
+            .then(function(items) {
+               document.getElementById('papers-selected').innerHTML = items.filter(function(p) { return p.selected; }).map(paperHtml).join('');
+               document.getElementById('papers-all').innerHTML = items.map(paperHtml).join('');
+            });
+      </script>
 
       <!-- ========== PROJECTS ========== -->
       <div class="docs-section">
@@ -218,81 +214,58 @@
             <li><div class="button" data-ref="#projects-all">All</div></li>
          </ul>
          <div class="tab-content">
-
-            <!-- SELECTED: horizontal scrolling cards -->
             <div class="tab-pane active" id="projects-selected">
-               <div class="projects-scroll">
-
-                  <a href="projects/saarathi.html" class="project-card">
-                     <div class="project-card-image">
-                        <img src="assets/projects/saarathi/cover image.png" alt="Saarathi" />
-                     </div>
-                     <div class="project-card-body">
-                        <div class="project-card-title">Saarathi</div>
-                        <p class="project-card-byline">Navigating India's COVID-Safe Routes in real time.</p>
-                     </div>
-                  </a>
-
-                  <a href="sike" class="project-card">
-                     <div class="project-card-image">
-                        <img src="assets/projects/cold_fusion/cold_fusion.jpg" alt="Cold Fusion" />
-                     </div>
-                     <div class="project-card-body">
-                        <div class="project-card-title">Cold Fusion Made Possible</div>
-                        <p class="project-card-byline">Who knew ice cubes had such chemistry with nuclear particles?</p>
-                     </div>
-                  </a>
-
-               </div>
+               <div class="projects-scroll" id="projectsScroll"></div>
             </div>
-
-            <!-- ALL: compact filterable list -->
             <div class="tab-pane" id="projects-all">
-               <div class="project-filters">
-                  <span class="project-filter active" data-filter="all">All</span>
-                  <span class="project-filter" data-filter="ai">AI</span>
-                  <span class="project-filter" data-filter="maps">Maps</span>
-                  <span class="project-filter" data-filter="fun">Fun</span>
-               </div>
-               <div class="project-list">
-                  <div class="project-list-item" data-tags="ai maps python">
-                     <span class="paper-year">2021</span>
-                     <div class="project-list-body">
-                        <p class="project-list-title"><a href="projects/saarathi.html">Saarathi: Navigating India's COVID-Safe Routes</a></p>
-                        <p class="project-list-desc">Real-time safe routing using population density, COVID threat data, containment zones, and weather.</p>
-                        <div class="project-list-tags">
-                           <span class="tag">AI</span>
-                           <span class="tag">Maps</span>
-                           <span class="tag">Python</span>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="project-list-item" data-tags="fun">
-                     <span class="paper-year">2022</span>
-                     <div class="project-list-body">
-                        <p class="project-list-title"><a href="sike">Cold Fusion Made Possible</a></p>
-                        <p class="project-list-desc">Who knew ice cubes had such chemistry with nuclear particles?</p>
-                        <div class="project-list-tags">
-                           <span class="tag">Fun</span>
-                        </div>
-                     </div>
-                  </div>
-               </div>
+               <div class="project-filters" id="projectFilters"></div>
+               <div class="project-list" id="projectList"></div>
             </div>
-
          </div>
       </div>
       <script>
-         document.querySelectorAll('.project-filter').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-               var filter = this.dataset.filter;
-               document.querySelectorAll('.project-filter').forEach(function(b) { b.classList.remove('active'); });
-               this.classList.add('active');
-               document.querySelectorAll('.project-list-item').forEach(function(item) {
-                  item.style.display = (filter === 'all' || item.dataset.tags.split(' ').includes(filter)) ? 'flex' : 'none';
-               });
+         var activeProjectFilter = 'all';
+         function renderProjectList(items) {
+            document.getElementById('projectList').innerHTML = items.map(function(p) {
+               return '<div class="project-list-item" data-tags="' + p.tags.join(' ') + '">' +
+                  '<span class="paper-year">' + p.year + '</span>' +
+                  '<div class="project-list-body">' +
+                  '<p class="project-list-title"><a href="' + p.link + '">' + p.title + '</a></p>' +
+                  '<p class="project-list-desc">' + p.description + '</p>' +
+                  '<div class="project-list-tags">' +
+                  p.tagLabels.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') +
+                  '</div></div></div>';
+            }).join('');
+            document.querySelectorAll('#projectList .project-list-item').forEach(function(item) {
+               item.style.display = (activeProjectFilter === 'all' || item.dataset.tags.split(' ').includes(activeProjectFilter)) ? 'flex' : 'none';
             });
-         });
+         }
+         fetch('data/projects.json')
+            .then(function(r) { return r.json(); })
+            .then(function(items) {
+               document.getElementById('projectsScroll').innerHTML = items.filter(function(p) { return p.selected; }).map(function(p) {
+                  return '<a href="' + p.link + '" class="project-card">' +
+                     '<div class="project-card-image"><img src="' + p.image + '" alt="' + p.title + '" /></div>' +
+                     '<div class="project-card-body">' +
+                     '<div class="project-card-title">' + p.title + '</div>' +
+                     '<p class="project-card-byline">' + p.byline + '</p>' +
+                     '</div></a>';
+               }).join('');
+               var allTags = ['all'];
+               items.forEach(function(p) { p.tags.forEach(function(t) { if (!allTags.includes(t)) allTags.push(t); }); });
+               document.getElementById('projectFilters').innerHTML = allTags.map(function(t) {
+                  return '<span class="project-filter' + (t === 'all' ? ' active' : '') + '" data-filter="' + t + '">' + t.charAt(0).toUpperCase() + t.slice(1) + '</span>';
+               }).join('');
+               document.querySelectorAll('.project-filter').forEach(function(btn) {
+                  btn.addEventListener('click', function() {
+                     activeProjectFilter = this.dataset.filter;
+                     document.querySelectorAll('.project-filter').forEach(function(b) { b.classList.remove('active'); });
+                     this.classList.add('active');
+                     renderProjectList(items);
+                  });
+               });
+               renderProjectList(items);
+            });
       </script>
 
       <!-- ========== VITÆ ========== -->
