@@ -1,6 +1,12 @@
 [
   {
     "year": "2026",
+    "headline": "test_entry",
+    "hasDetail": true,
+    "detail": "should be removed"
+  },
+  {
+    "year": "2026",
     "headline": "Interning at Qualcomm this summer, working on AI.",
     "detail": "Building LLM pipelines for automated engineering documentation — multi-stage, with Human-in-the-Loop orchestration and session checkpointing.",
     "hasDetail": true
