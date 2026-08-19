@@ -1,0 +1,36 @@
+[
+  {
+    "year": "2026",
+    "headline": "Interning at Qualcomm this summer, working on AI.",
+    "detail": "Building LLM pipelines for automated engineering documentation — multi-stage, with Human-in-the-Loop orchestration and session checkpointing.",
+    "hasDetail": true
+  },
+  {
+    "year": "2025",
+    "headline": "Runner-up at Morgan Stanley Code To Give.",
+    "detail": "Built a full-stack RBAC platform with JWT auth across four user roles and LLM-powered natural language querying.",
+    "hasDetail": true
+  },
+  {
+    "year": "2024",
+    "headline": "Joined <a href=\"http://algo-one.com\" target=\"_blank\">GQuants Investech</a> as a software engineering intern.",
+    "detail": "Built production LLM pipelines processing 50,000+ monthly corporate filings, financial data ETL systems, and Django REST APIs for GenAI updates.",
+    "hasDetail": true
+  },
+  {
+    "year": "2022",
+    "headline": "Expressify wins the CSIR Innovation Award at CIASC '22.",
+    "hasDetail": false
+  },
+  {
+    "year": "2021",
+    "headline": "Top 0.1% at <a href=\"https://toycathon.mic.gov.in\" target=\"_blank\">Toycathon 2021</a> — ₹50,000 government grant.",
+    "hasDetail": false
+  },
+  {
+    "year": "2021",
+    "headline": "1st place at the <a href=\"https://www.nasa.gov/general/nasas-lunar-loo-challenge/\" target=\"_blank\">NASA Lunar Loo Challenge Jr.</a>",
+    "detail": "Among 850+ teams from 84 countries. Engineered the UniPump Space Toilet System for lunar and microgravity environments.",
+    "hasDetail": true
+  }
+]

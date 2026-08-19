@@ -1,9 +1,183 @@
----
-layout: default
-title: Blog
----
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <title>Aditya Khuntia | Resources</title>
+      <meta name="description" content="Resources by Aditya Khuntia — notes, reading lists, videos, and tools">
+      <meta name="author" content="Aditya Khuntia">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
+      <link href='https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;600&display=swap' rel='stylesheet' type='text/css'>
+      <link rel="stylesheet" href=libs/external/skeleton/normalize.css>
+      <link rel="stylesheet" href=libs/external/skeleton/skeleton.css>
+      <link rel="stylesheet" href=libs/custom/my_css.css>
+      <script src=libs/external/jquery-3.1.1.min.js></script>
+      <link rel="stylesheet" href=libs/external/font-awesome-4.7.0/css/font-awesome.min.css>
+      <link rel="stylesheet" href=libs/external/academicons-1.8.6/css/academicons.min.css>
+      <link rel="stylesheet" href=libs/external/skeleton_tabs/skeleton-tabs.css>
+      <script src=libs/external/skeleton_tabs/skeleton-tabs.js></script>
+      <script src=libs/custom/my_js.js></script>
+      <link rel="icon" type="image/png" href=libs/icon.png>
+      <link rel="shortcut icon" type="image/png" href=libs/icon.png>
+   </head>
+   <body>
+      <div class="container">
 
-<body>
-  yet to launch : )
-  <br /><br /><br />
-</body>
+      <section class="header">
+         <div class="row">
+            <div class="three columns">
+               <a href="index.html"><img title="Photo by: Eliza Grinell" class="u-max-full-width header-profile-img" src='assets/profile-pics/ADITYA.jpg'></a>
+            </div>
+            <div class="nine columns main-description">
+               <h1>Aditya Khuntia</h1>
+               <p class="header-degree">B.Tech, Mathematics &amp; Computing Engineering</p>
+               <p class="header-institution">Delhi Technological University</p>
+               <p><a class="header-email" href="mailto:adityakhuntia05@gmail.com">adityakhuntia05@gmail.com</a></p>
+               <p class="header-social">
+                  <a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+                  <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+               </p>
+            </div>
+         </div>
+      </section>
+
+      <div class="navbar-spacer"></div>
+      <nav class="navbar">
+         <div class="container">
+            <ul class="navbar-list">
+               <li class="navbar-item"><a class="navbar-link" href="index.html#about">About</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="index.html#news">News</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="index.html#publications">Publications</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="index.html#projects">Projects</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="index.html#resume">Vita</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="resources.html">Resources</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="blog.html">Blog</a></li>
+               <li class="navbar-item"><a class="navbar-link" href="wordle/wordle.html"><i class="fa fa-lock"></i></a></li>
+            </ul>
+         </div>
+      </nav>
+
+      <!-- ========== RESOURCES ========== -->
+      <div class="docs-section">
+         <h4>Resources</h4>
+         <p class="resource-intro">A running library of things I find worth keeping — notes, videos, reading lists, tools, and whatever else doesn't fit elsewhere.</p>
+
+         <div class="resources-layout">
+
+            <!-- Topic sidebar -->
+            <div class="blog-sidebar">
+               <p class="blog-filter-heading">Topics</p>
+               <div class="blog-filter-btn active" data-topic="all">All</div>
+               <div class="blog-filter-btn" data-topic="ai">AI &amp; LLM</div>
+               <div class="blog-filter-btn" data-topic="maths">Mathematics</div>
+               <div class="blog-filter-btn" data-topic="finance">Finance</div>
+               <div class="blog-filter-btn" data-topic="cs">Computer Science</div>
+               <div class="blog-filter-btn" data-topic="misc">Miscellaneous</div>
+            </div>
+
+            <!-- Type chips + resource list -->
+            <div class="resource-list">
+
+               <div class="resource-type-filters">
+                  <span class="project-filter active" data-type="all">All</span>
+                  <span class="project-filter" data-type="video">Video</span>
+                  <span class="project-filter" data-type="notes">Notes</span>
+                  <span class="project-filter" data-type="reading">Reading List</span>
+                  <span class="project-filter" data-type="tool">Tool</span>
+                  <span class="project-filter" data-type="code">Code</span>
+               </div>
+
+               <div id="resourceList">
+
+                  <div class="resource-item" data-topic="ai" data-type="video">
+                     <div class="resource-icon"><i class="fa fa-youtube-play"></i></div>
+                     <div class="resource-body">
+                        <p class="resource-title">
+                           <a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
+                           <i class="fa fa-external-link resource-ext"></i>
+                        </p>
+                        <p class="resource-meta">Video &nbsp;&middot;&nbsp; AI &amp; LLM</p>
+                        <p class="resource-desc">Andrej Karpathy's playlist building neural networks from scratch in code — starting from micrograd all the way to a GPT. The clearest ground-up treatment of modern deep learning I've found.</p>
+                     </div>
+                  </div>
+
+                  <div class="resource-item" data-topic="ai" data-type="notes">
+                     <div class="resource-icon"><i class="fa fa-file-text-o"></i></div>
+                     <div class="resource-body">
+                        <p class="resource-title">
+                           <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
+                           <i class="fa fa-external-link resource-ext"></i>
+                        </p>
+                        <p class="resource-meta">Paper &nbsp;&middot;&nbsp; AI &amp; LLM</p>
+                        <p class="resource-desc">Vaswani et al., 2017. The original Transformer paper. Still worth reading in full — the architecture section is surprisingly readable and the ablations are instructive.</p>
+                     </div>
+                  </div>
+
+                  <div class="resource-item" data-topic="maths" data-type="video">
+                     <div class="resource-icon"><i class="fa fa-youtube-play"></i></div>
+                     <div class="resource-body">
+                        <p class="resource-title">
+                           <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">Essence of Linear Algebra</a>
+                           <i class="fa fa-external-link resource-ext"></i>
+                        </p>
+                        <p class="resource-meta">Video &nbsp;&middot;&nbsp; Mathematics</p>
+                        <p class="resource-desc">3Blue1Brown's visual series on linear algebra. Best geometric intuition for vectors, matrices, determinants, and eigenvectors — essential before diving into ML theory.</p>
+                     </div>
+                  </div>
+
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- ========== FOOTER ========== -->
+      <div class="footer">
+         <div class="row">
+            <div class="four columns">Aditya Khuntia</div>
+            <div class="four columns">&nbsp;</div>
+            <div class="four columns">
+               <a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+               &nbsp;
+               <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+               &nbsp;&middot;&nbsp; Built with <a href="https://jekyllrb.com">Jekyll</a>
+            </div>
+         </div>
+      </div>
+
+      </div><!-- end .container -->
+
+      <script>
+         var activeTopic = 'all';
+         var activeType = 'all';
+
+         function applyResourceFilters() {
+            document.querySelectorAll('.resource-item').forEach(function(item) {
+               var topic = item.dataset.topic || '';
+               var type = item.dataset.type || '';
+               var topicMatch = activeTopic === 'all' || topic === activeTopic;
+               var typeMatch = activeType === 'all' || type === activeType;
+               item.style.display = (topicMatch && typeMatch) ? 'flex' : 'none';
+            });
+         }
+
+         document.querySelectorAll('.blog-filter-btn[data-topic]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+               activeTopic = this.dataset.topic;
+               document.querySelectorAll('.blog-filter-btn[data-topic]').forEach(function(b) { b.classList.remove('active'); });
+               this.classList.add('active');
+               applyResourceFilters();
+            });
+         });
+
+         document.querySelectorAll('.project-filter[data-type]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+               activeType = this.dataset.type;
+               document.querySelectorAll('.project-filter[data-type]').forEach(function(b) { b.classList.remove('active'); });
+               this.classList.add('active');
+               applyResourceFilters();
+            });
+         });
+      </script>
+
+   </body>
+</html>

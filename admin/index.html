@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>Admin — Aditya Khuntia</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
+   <link href='https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;600&display=swap' rel='stylesheet' type='text/css'>
+   <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html { font-size: 80%; }
+      body {
+         font-family: 'Raleway', sans-serif;
+         color: #111;
+         background: #fafafa;
+         margin: 0;
+         padding: 0;
+      }
+      .admin-wrap {
+         max-width: 740px;
+         margin: 0 auto;
+         padding: 3rem 2rem 6rem;
+      }
+      .admin-header {
+         border-bottom: 1px solid #e8e8e8;
+         padding-bottom: 1.2rem;
+         margin-bottom: 2.5rem;
+      }
+      .admin-header h1 {
+         font-family: 'Elms Sans', sans-serif;
+         font-size: 1.4rem;
+         font-weight: 600;
+         margin: 0 0 4px;
+         letter-spacing: -0.01em;
+      }
+      .admin-header p {
+         font-size: 0.85rem;
+         color: rgba(0,0,0,0.42);
+         margin: 0;
+      }
+      .admin-back {
+         font-size: 0.82rem;
+         color: #0A3055;
+         text-decoration: none;
+         display: inline-block;
+         margin-bottom: 1.4rem;
+      }
+      .admin-back:hover { text-decoration: underline; }
+
+      /* Token setup */
+      .token-bar {
+         background: #fff;
+         border: 1px solid #e8e8e8;
+         padding: 1rem 1.2rem;
+         margin-bottom: 2rem;
+         display: flex;
+         align-items: center;
+         gap: 10px;
+      }
+      .token-bar.saved { background: rgba(10,48,85,0.04); border-color: rgba(10,48,85,0.2); }
+      .token-bar label {
+         font-size: 0.78rem;
+         text-transform: uppercase;
+         letter-spacing: 0.1em;
+         color: rgba(0,0,0,0.38);
+         white-space: nowrap;
+      }
+      .token-bar input {
+         flex: 1;
+         border: none;
+         background: transparent;
+         font-family: 'Courier New', monospace;
+         font-size: 0.85rem;
+         color: #111;
+         outline: none;
+      }
+      .token-bar button {
+         font-family: 'Raleway', sans-serif;
+         font-size: 0.78rem;
+         font-weight: 600;
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+         background: #0A3055;
+         color: #fff;
+         border: none;
+         padding: 5px 14px;
+         cursor: pointer;
+         white-space: nowrap;
+      }
+      .token-bar button:hover { background: #0c3d6e; }
+      #tokenStatus {
+         font-size: 0.78rem;
+         color: rgba(0,0,0,0.38);
+         margin-left: 4px;
+         white-space: nowrap;
+      }
+
+      /* Section blocks */
+      .admin-section {
+         background: #fff;
+         border: 1px solid #e8e8e8;
+         margin-bottom: 2rem;
+      }
+      .admin-section-header {
+         padding: 0.9rem 1.2rem;
+         border-bottom: 1px solid #f0f0f0;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+      .admin-section-title {
+         font-family: 'Elms Sans', sans-serif;
+         font-size: 1rem;
+         font-weight: 600;
+         margin: 0;
+      }
+      .admin-section-body { padding: 1.2rem; }
+
+      /* Form fields */
+      .field { margin-bottom: 1rem; }
+      .field:last-child { margin-bottom: 0; }
+      .field label {
+         display: block;
+         font-size: 0.72rem;
+         text-transform: uppercase;
+         letter-spacing: 0.1em;
+         color: rgba(0,0,0,0.38);
+         margin-bottom: 5px;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+         width: 100%;
+         border: 1px solid #e0e0e0;
+         padding: 7px 10px;
+         font-family: 'Raleway', sans-serif;
+         font-size: 0.92rem;
+         color: #111;
+         background: #fafafa;
+         outline: none;
+         transition: border-color 0.15s;
+      }
+      .field input:focus,
+      .field textarea:focus,
+      .field select:focus { border-color: #0A3055; background: #fff; }
+      .field textarea { min-height: 80px; resize: vertical; }
+      .field-row { display: flex; gap: 12px; }
+      .field-row .field { flex: 1; }
+
+      /* Buttons */
+      .btn {
+         font-family: 'Raleway', sans-serif;
+         font-size: 0.82rem;
+         font-weight: 600;
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+         border: none;
+         padding: 8px 20px;
+         cursor: pointer;
+         transition: background 0.15s;
+      }
+      .btn-primary { background: #0A3055; color: #fff; }
+      .btn-primary:hover { background: #0c3d6e; }
+      .btn-primary:disabled { background: rgba(10,48,85,0.3); cursor: not-allowed; }
+      .btn-danger { background: transparent; color: rgba(0,0,0,0.35); border: 1px solid #e8e8e8; font-size: 0.72rem; padding: 4px 10px; }
+      .btn-danger:hover { color: #c0392b; border-color: #c0392b; }
+
+      /* Status message */
+      .status {
+         font-size: 0.82rem;
+         padding: 8px 12px;
+         margin-top: 10px;
+         display: none;
+      }
+      .status.success { background: rgba(39,201,63,0.1); color: #1a7a2a; border: 1px solid rgba(39,201,63,0.3); }
+      .status.error { background: rgba(192,57,43,0.08); color: #c0392b; border: 1px solid rgba(192,57,43,0.2); }
+      .status.show { display: block; }
+
+      /* Current items list */
+      .items-list { margin-top: 1.2rem; border-top: 1px solid #f0f0f0; }
+      .items-list-item {
+         display: flex;
+         align-items: baseline;
+         gap: 12px;
+         padding: 10px 0;
+         border-bottom: 1px solid #f0f0f0;
+         font-size: 0.88rem;
+      }
+      .items-list-item:last-child { border-bottom: none; }
+      .items-list-year {
+         font-size: 0.72rem;
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+         color: rgba(0,0,0,0.35);
+         min-width: 32px;
+         flex-shrink: 0;
+      }
+      .items-list-text { flex: 1; color: #333; }
+      .items-loading { font-size: 0.85rem; color: rgba(0,0,0,0.35); padding: 0.5rem 0; }
+   </style>
+</head>
+<body>
+<div class="admin-wrap">
+
+   <a class="admin-back" href="../index.html">← Back to site</a>
+
+   <div class="admin-header">
+      <h1>Site Admin</h1>
+      <p>Writes directly to <code>adityakhuntia/khuntia</code> on branch <code>gh-pages</code> via GitHub API.</p>
+   </div>
+
+   <!-- Token -->
+   <div class="token-bar" id="tokenBar">
+      <label>GitHub PAT</label>
+      <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+      <button onclick="saveToken()">Save</button>
+      <span id="tokenStatus"></span>
+   </div>
+
+   <!-- News section -->
+   <div class="admin-section">
+      <div class="admin-section-header">
+         <p class="admin-section-title">News</p>
+      </div>
+      <div class="admin-section-body">
+         <div class="field-row">
+            <div class="field" style="max-width:90px">
+               <label>Year</label>
+               <input type="text" id="newsYear" placeholder="2026" maxlength="4" />
+            </div>
+            <div class="field">
+               <label>Headline <span style="color:rgba(0,0,0,0.3);font-size:0.9em">(HTML allowed for links)</span></label>
+               <input type="text" id="newsHeadline" placeholder="Something happened." />
+            </div>
+         </div>
+         <div class="field">
+            <label>Detail <span style="color:rgba(0,0,0,0.3);font-size:0.9em">(optional — leave blank for no expand)</span></label>
+            <textarea id="newsDetail" placeholder="Longer description shown on expand…"></textarea>
+         </div>
+         <button class="btn btn-primary" id="newsSubmit" onclick="addNewsItem()">Add to Top</button>
+         <div class="status" id="newsStatus"></div>
+
+         <div class="items-list" id="newsList">
+            <p class="items-loading">Loading current items…</p>
+         </div>
+      </div>
+   </div>
+
+</div>
+
+<script>
+   const OWNER = 'adityakhuntia';
+   const REPO  = 'khuntia';
+   const BRANCH = 'gh-pages';
+
+   function toBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+   }
+   function fromBase64(str) {
+      return decodeURIComponent(escape(atob(str)));
+   }
+
+   function getToken() {
+      return localStorage.getItem('admin_gh_token') || '';
+   }
+   function saveToken() {
+      var t = document.getElementById('tokenInput').value.trim();
+      if (!t) return;
+      localStorage.setItem('admin_gh_token', t);
+      document.getElementById('tokenInput').value = '••••••••••••••••••••';
+      document.getElementById('tokenStatus').textContent = 'Saved ✓';
+      document.getElementById('tokenBar').classList.add('saved');
+      loadNewsList();
+   }
+
+   async function ghGet(path) {
+      var res = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH, {
+         headers: { 'Authorization': 'token ' + getToken(), 'Accept': 'application/vnd.github.v3+json' }
+      });
+      if (!res.ok) throw new Error('GET failed: ' + res.status + ' ' + res.statusText);
+      return res.json();
+   }
+
+   async function ghPut(path, sha, content, message) {
+      var res = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
+         method: 'PUT',
+         headers: {
+            'Authorization': 'token ' + getToken(),
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+         },
+         body: JSON.stringify({ message: message, content: toBase64(content), sha: sha, branch: BRANCH })
+      });
+      if (!res.ok) {
+         var body = await res.json();
+         throw new Error(body.message || 'PUT failed: ' + res.status);
+      }
+      return res.json();
+   }
+
+   function showStatus(id, type, msg) {
+      var el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'status ' + type + ' show';
+      if (type === 'success') setTimeout(function() { el.classList.remove('show'); }, 4000);
+   }
+
+   async function loadNewsList() {
+      var list = document.getElementById('newsList');
+      if (!getToken()) { list.innerHTML = '<p class="items-loading">Enter your GitHub PAT above to load items.</p>'; return; }
+      list.innerHTML = '<p class="items-loading">Loading…</p>';
+      try {
+         var file = await ghGet('data/news.json');
+         var items = JSON.parse(fromBase64(file.content));
+         list.innerHTML = items.map(function(item, i) {
+            return '<div class="items-list-item">' +
+               '<span class="items-list-year">' + item.year + '</span>' +
+               '<span class="items-list-text">' + item.headline + '</span>' +
+               '<button class="btn btn-danger" onclick="deleteNewsItem(' + i + ')">Remove</button>' +
+               '</div>';
+         }).join('');
+      } catch(e) {
+         list.innerHTML = '<p class="items-loading" style="color:#c0392b">' + e.message + '</p>';
+      }
+   }
+
+   async function addNewsItem() {
+      var year     = document.getElementById('newsYear').value.trim();
+      var headline = document.getElementById('newsHeadline').value.trim();
+      var detail   = document.getElementById('newsDetail').value.trim();
+      if (!year || !headline) { showStatus('newsStatus', 'error', 'Year and headline are required.'); return; }
+      if (!getToken()) { showStatus('newsStatus', 'error', 'No GitHub token saved.'); return; }
+      var btn = document.getElementById('newsSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      try {
+         var file  = await ghGet('data/news.json');
+         var items = JSON.parse(fromBase64(file.content));
+         var newItem = { year: year, headline: headline, hasDetail: !!detail };
+         if (detail) newItem.detail = detail;
+         items.unshift(newItem);
+         await ghPut('data/news.json', file.sha, JSON.stringify(items, null, 2), 'Add news item: ' + year + ' — ' + headline.replace(/<[^>]+>/g, ''));
+         showStatus('newsStatus', 'success', 'Added! GitHub Pages will update in ~30 seconds.');
+         document.getElementById('newsYear').value = '';
+         document.getElementById('newsHeadline').value = '';
+         document.getElementById('newsDetail').value = '';
+         loadNewsList();
+      } catch(e) {
+         showStatus('newsStatus', 'error', e.message);
+      }
+      btn.disabled = false;
+      btn.textContent = 'Add to Top';
+   }
+
+   async function deleteNewsItem(index) {
+      if (!confirm('Remove this item?')) return;
+      try {
+         var file  = await ghGet('data/news.json');
+         var items = JSON.parse(fromBase64(file.content));
+         var removed = items.splice(index, 1)[0];
+         await ghPut('data/news.json', file.sha, JSON.stringify(items, null, 2), 'Remove news item: ' + removed.year);
+         showStatus('newsStatus', 'success', 'Removed. GitHub Pages will update in ~30 seconds.');
+         loadNewsList();
+      } catch(e) {
+         showStatus('newsStatus', 'error', e.message);
+      }
+   }
+
+   // Init
+   (function() {
+      var saved = getToken();
+      if (saved) {
+         document.getElementById('tokenInput').value = '••••••••••••••••••••';
+         document.getElementById('tokenStatus').textContent = 'Token loaded ✓';
+         document.getElementById('tokenBar').classList.add('saved');
+         loadNewsList();
+      }
+   })();
+</script>
+</body>
+</html>
