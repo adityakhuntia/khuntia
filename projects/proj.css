@@ -1,5 +1,12 @@
 /* Project page — supplemental styles on top of my_css.css */
 
+/* Match index.html prose sizing — Skeleton's body:1.5em would otherwise be ~19px */
+.docs-section p:not([class]) {
+   font-size: 1.05rem;
+   line-height: 1.75;
+   margin-bottom: 0.65rem;
+}
+
 /* ── Back link + meta ── */
 .proj-back {
    display: inline-block;
