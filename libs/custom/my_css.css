@@ -911,3 +911,23 @@ a:focus-visible, .button:focus-visible, .project-filter:focus-visible { outline:
   .main-description h1 { font-size: 3rem; }
 }
 .muted { color: #595959; font-size: 0.95rem; }
+
+/* ---- small polish ---- */
+/* hero: softer portrait, tighter name, quiet navy rule */
+.header-profile-img { border: 0; border-radius: 6px; box-shadow: 0 6px 20px rgba(10,48,85,.18); }
+.main-description h1 { margin-bottom: 8px; }
+.header-email { margin-top: 10px; }
+/* section headings: short navy accent */
+.docs-section h2 { position: relative; padding-bottom: 0.9rem; margin-bottom: 1.6rem; }
+.docs-section h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 36px; height: 2px; background: #0A3055; }
+/* news: show everything, no clipped half-row */
+.news-scroll { max-height: none; overflow: visible; padding-right: 0; }
+.news-item:hover .news-item-headline { color: #0A3055; }
+/* project cards */
+.project-card { border-radius: 6px; width: 280px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.project-card:hover { box-shadow: 0 8px 22px rgba(10,48,85,.12); transform: translateY(-2px); }
+.project-card-title { font-size: 1.05rem; }
+/* nav: underline on hover */
+.navbar-link:hover { color: #0A3055; box-shadow: inset 0 -2px 0 #0A3055; }
+/* footer */
+.footer { padding-top: 1.4rem; }
