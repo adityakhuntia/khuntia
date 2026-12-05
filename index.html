@@ -52,13 +52,14 @@
       </script>
    </head>
    <body>
+      <a class="skip-link" href="#main">Skip to content</a>
       <!-- Primary Page Layout
          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
       <div class="container">
       <section class="header">
          <div class="row">
             <div class="three columns">
-               <a href="/"><img title="Photo by: Eliza Grinell" class="u-max-full-width header-profile-img" src='assets/profile-pics/ADITYA.jpg'></a>
+               <a href="/"><img alt="Portrait of Aditya Khuntia" class="u-max-full-width header-profile-img" src='assets/profile-pics/ADITYA.jpg'></a>
             </div>
             <div class="nine columns main-description">
                <h1>Aditya Khuntia</h1>
@@ -73,7 +74,7 @@
          </div>
       </section>
       <div class="navbar-spacer"></div>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Primary">
          <div class="container">
             <ul class="navbar-list">
                <li class="navbar-item"><a class="navbar-link" href="index.html#about">About</a></li>
@@ -84,7 +85,6 @@
                <li class="navbar-item"><a class="navbar-link" href="index.html#resume">Vita</a></li>
                <li class="navbar-item"><a class="navbar-link" href="resources.html">Resources</a></li>
                <li class="navbar-item"><a class="navbar-link" href="blog.html">Blog</a></li>
-               <li class="navbar-item"><a class="navbar-link" href="wordle/wordle.html"><i class="fa fa-lock"></i></a></li>
             </ul>
          </div>
       </nav>
@@ -97,10 +97,11 @@
          }
       </script>
 
+      <main id="main">
       <!-- ========== ABOUT ========== -->
       <div class="docs-section">
          <span class="anchor" id="about"></span>
-         <h4>About</h4>
+         <h2>About</h2>
          <div class="row">
             <div class="four columns about-sidebar">
                <p class="sidebar-label">Institution</p>
@@ -109,8 +110,8 @@
                <p class="sidebar-value">B.Tech, Mathematics &amp; Computing Engineering</p>
                <p class="sidebar-label">GPA</p>
                <p class="sidebar-value">8.88 / 10</p>
-               <p class="sidebar-label">Currently</p>
-               <p class="sidebar-value">Qualcomm — QGenie AI Team</p>
+               <p class="sidebar-label">Most recently</p>
+               <p class="sidebar-value">Software Engineering Intern, Qualcomm (QGenie AI), summer 2026</p>
                <p class="sidebar-label">Interests</p>
                <span class="tag">Agentic AI</span>
                <span class="tag">LLM Systems</span>
@@ -121,7 +122,7 @@
             </div>
             <div class="eight columns about-prose">
                <p>
-                  I am a second-year undergraduate in Mathematics &amp; Computing Engineering at <a href="http://dtu.ac.in">Delhi Technological University</a>, working at the intersection of agentic AI and applied machine learning. Over the past year I have worked across LLM pipeline engineering, production financial data systems, and multi-agent orchestration — most recently at Qualcomm.
+                  I am an undergraduate in Mathematics &amp; Computing Engineering (class of 2027) at <a href="http://dtu.ac.in">Delhi Technological University</a>, working at the intersection of agentic AI and applied machine learning. Over the past year I have worked across LLM pipeline engineering, production financial data systems, and multi-agent orchestration — most recently at Qualcomm.
                </p>
                <p>
                   I placed 1st among 850+ teams from 84 countries at the <a href="https://www.nasa.gov/general/nasas-lunar-loo-challenge/" target="_blank">NASA Lunar Loo Challenge Jr.</a>, and was a Top 0.1% national winner at <a href="https://toycathon.mic.gov.in" target="_blank">Toycathon 2021</a> among 17,000+ projects. Most recently, runner-up at Morgan Stanley Code To Give 2025. Outside engineering, I lead 180 Degrees Consulting at DTU, delivering strategy engagements for non-profit and early-stage clients.
@@ -136,9 +137,9 @@
       <!-- ========== NEWS ========== -->
       <div class="docs-section">
          <span class="anchor" id="news"></span>
-         <h4>News</h4>
+         <h2>News</h2>
          <div class="news-scroll" id="newsScroll">
-            <p style="color:rgba(0,0,0,0.38); font-size:0.88rem;">Loading…</p>
+            <p style="color:#595959; font-size:0.95rem;">Loading…</p>
          </div>
          <script>
             function renderNews(items) {
@@ -164,7 +165,7 @@
                .then(renderNews)
                .catch(function() {
                   document.getElementById('newsScroll').innerHTML =
-                     '<p style="color:rgba(0,0,0,0.38);font-size:0.88rem;">Could not load news. Run via a local server or visit the live site.</p>';
+                     '<p style="color:#595959;font-size:0.95rem;">Could not load news. Run via a local server or visit the live site.</p>';
                });
          </script>
       </div>
@@ -172,7 +173,7 @@
       <!-- ========== PUBLICATIONS ========== -->
       <div class="docs-section">
          <span class="anchor" id="publications"></span>
-         <h4>Publications</h4>
+         <h2>Publications</h2>
          <ul class="tab-nav">
             <li><div class="button active" data-ref="#papers-selected">Selected</div></li>
             <li><div class="button" data-ref="#papers-all">All</div></li>
@@ -208,7 +209,7 @@
       <!-- ========== PROJECTS ========== -->
       <div class="docs-section">
          <span class="anchor" id="projects"></span>
-         <h4>Projects</h4>
+         <h2>Projects</h2>
          <ul class="tab-nav">
             <li><div class="button active" data-ref="#projects-selected">Selected</div></li>
             <li><div class="button" data-ref="#projects-all">All</div></li>
@@ -271,7 +272,7 @@
       <!-- ========== VITÆ ========== -->
       <div class="docs-section">
          <span class="anchor" id="resume"></span>
-         <h4>Vit&#230;</h4>
+         <h2>Vit&#230;</h2>
          <p style="margin-bottom:1.8rem">Full CV in <a href="assets/cv/ADITYA KHUNTIA RESUME .pdf" target="_blank">PDF</a>.</p>
 
          <!-- Experience -->
@@ -352,6 +353,7 @@
          });
       </script>
 
+      </main>
       <!-- ========== FOOTER ========== -->
       <div class="footer">
          <div class="row">
@@ -361,7 +363,7 @@
                <a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
                &nbsp;
                <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-               &nbsp;&middot;&nbsp; Built with <a href="https://jekyllrb.com">Jekyll</a>
+               
             </div>
          </div>
       </div>
