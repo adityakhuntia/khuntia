@@ -6,8 +6,7 @@
    <meta name="description" content="Page not found">
    <meta name="author" content="Aditya Khuntia">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
-   <link href='https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;600&display=swap' rel='stylesheet' type='text/css'>
+   <link href='https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap' rel='stylesheet' type='text/css'>
    <link rel="stylesheet" href=libs/external/skeleton/normalize.css>
    <link rel="stylesheet" href=libs/external/skeleton/skeleton.css>
    <link rel="stylesheet" href=libs/custom/my_css.css>
@@ -29,7 +28,7 @@
       .sike-img img { width: 100%; display: block; }
       .sike-body { flex: 1; }
       .sike-title {
-         font-family: 'Elms Sans', sans-serif;
+         font-family: 'Source Serif 4', Georgia, serif;
          font-size: 2.6rem;
          font-weight: 600;
          line-height: 1.1;
@@ -67,6 +66,7 @@
    </style>
 </head>
 <body>
+      <a class="skip-link" href="#main">Skip to content</a>
 <div class="container">
 
    <section class="header">
@@ -88,7 +88,7 @@
    </section>
 
    <div class="navbar-spacer"></div>
-   <nav class="navbar">
+   <nav class="navbar" aria-label="Primary">
       <div class="container">
          <ul class="navbar-list">
             <li class="navbar-item"><a class="navbar-link" href="index.html#about">About</a></li>
@@ -98,7 +98,6 @@
             <li class="navbar-item"><a class="navbar-link" href="index.html#resume">Vita</a></li>
             <li class="navbar-item"><a class="navbar-link" href="resources.html">Resources</a></li>
             <li class="navbar-item"><a class="navbar-link" href="blog.html">Blog</a></li>
-            <li class="navbar-item"><a class="navbar-link" href="wordle/wordle.html"><i class="fa fa-lock"></i></a></li>
          </ul>
       </div>
    </nav>

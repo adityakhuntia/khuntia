@@ -12,8 +12,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <!-- FONT
          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-      <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
-      <link href='https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;600&display=swap' rel='stylesheet' type='text/css'>
+      <link href='https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap' rel='stylesheet' type='text/css'>
       <!-- CSS
          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
       <link rel="stylesheet" href=libs/external/skeleton/normalize.css>
@@ -52,13 +51,14 @@
       </script>
    </head>
    <body>
+      <a class="skip-link" href="#main">Skip to content</a>
       <!-- Primary Page Layout
          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
       <div class="container">
       <section class="header">
          <div class="row">
             <div class="three columns">
-               <a href="/"><img title="Photo by: Eliza Grinell" class="u-max-full-width header-profile-img" src='assets/profile-pics/ADITYA.jpg'></a>
+               <a href="/"><img alt="Portrait of Aditya Khuntia" class="u-max-full-width header-profile-img" src='assets/profile-pics/ADITYA.jpg'></a>
             </div>
             <div class="nine columns main-description">
                <h1>Aditya Khuntia</h1>
@@ -73,7 +73,7 @@
          </div>
       </section>
       <div class="navbar-spacer"></div>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Primary">
          <div class="container">
             <ul class="navbar-list">
                <li class="navbar-item"><a class="navbar-link" href="index.html#about">About</a></li>
@@ -84,7 +84,6 @@
                <li class="navbar-item"><a class="navbar-link" href="index.html#resume">Vita</a></li>
                <li class="navbar-item"><a class="navbar-link" href="resources.html">Resources</a></li>
                <li class="navbar-item"><a class="navbar-link" href="blog.html">Blog</a></li>
-               <li class="navbar-item"><a class="navbar-link" href="wordle/wordle.html"><i class="fa fa-lock"></i></a></li>
             </ul>
          </div>
       </nav>
@@ -97,10 +96,11 @@
          }
       </script>
 
+      <main id="main">
       <!-- ========== ABOUT ========== -->
       <div class="docs-section">
          <span class="anchor" id="about"></span>
-         <h4>About</h4>
+         <h2>About</h2>
          <div class="row">
             <div class="four columns about-sidebar">
                <p class="sidebar-label">Institution</p>
@@ -109,8 +109,8 @@
                <p class="sidebar-value">B.Tech, Mathematics &amp; Computing Engineering</p>
                <p class="sidebar-label">GPA</p>
                <p class="sidebar-value">8.88 / 10</p>
-               <p class="sidebar-label">Currently</p>
-               <p class="sidebar-value">Qualcomm — QGenie AI Team</p>
+               <p class="sidebar-label">Most recently</p>
+               <p class="sidebar-value">Software Engineering Intern, Qualcomm (QGenie AI), summer 2026</p>
                <p class="sidebar-label">Interests</p>
                <span class="tag">Agentic AI</span>
                <span class="tag">LLM Systems</span>
@@ -121,7 +121,7 @@
             </div>
             <div class="eight columns about-prose">
                <p>
-                  I am a second-year undergraduate in Mathematics &amp; Computing Engineering at <a href="http://dtu.ac.in">Delhi Technological University</a>, working at the intersection of agentic AI and applied machine learning. Over the past year I have worked across LLM pipeline engineering, production financial data systems, and multi-agent orchestration — most recently at Qualcomm.
+                  I am an undergraduate in Mathematics &amp; Computing Engineering (class of 2027) at <a href="http://dtu.ac.in">Delhi Technological University</a>, working at the intersection of agentic AI and applied machine learning. Over the past year I have worked across LLM pipeline engineering, production financial data systems, and multi-agent orchestration — most recently at Qualcomm.
                </p>
                <p>
                   I placed 1st among 850+ teams from 84 countries at the <a href="https://www.nasa.gov/general/nasas-lunar-loo-challenge/" target="_blank">NASA Lunar Loo Challenge Jr.</a>, and was a Top 0.1% national winner at <a href="https://toycathon.mic.gov.in" target="_blank">Toycathon 2021</a> among 17,000+ projects. Most recently, runner-up at Morgan Stanley Code To Give 2025. Outside engineering, I lead 180 Degrees Consulting at DTU, delivering strategy engagements for non-profit and early-stage clients.
@@ -136,9 +136,9 @@
       <!-- ========== NEWS ========== -->
       <div class="docs-section">
          <span class="anchor" id="news"></span>
-         <h4>News</h4>
+         <h2>News</h2>
          <div class="news-scroll" id="newsScroll">
-            <p style="color:rgba(0,0,0,0.38); font-size:0.88rem;">Loading…</p>
+            <p class="muted">Loading…</p>
          </div>
          <script>
             function renderNews(items) {
@@ -164,7 +164,7 @@
                .then(renderNews)
                .catch(function() {
                   document.getElementById('newsScroll').innerHTML =
-                     '<p style="color:rgba(0,0,0,0.38);font-size:0.88rem;">Could not load news. Run via a local server or visit the live site.</p>';
+                     '<p class="muted">Could not load news. Run via a local server or visit the live site.</p>';
                });
          </script>
       </div>
@@ -172,15 +172,8 @@
       <!-- ========== PUBLICATIONS ========== -->
       <div class="docs-section">
          <span class="anchor" id="publications"></span>
-         <h4>Publications</h4>
-         <ul class="tab-nav">
-            <li><div class="button active" data-ref="#papers-selected">Selected</div></li>
-            <li><div class="button" data-ref="#papers-all">All</div></li>
-         </ul>
-         <div class="tab-content">
-            <div class="tab-pane active" id="papers-selected"></div>
-            <div class="tab-pane" id="papers-all"></div>
-         </div>
+         <h2>Publications</h2>
+         <div id="papers-all"></div>
       </div>
       <script>
          function paperHtml(p) {
@@ -200,7 +193,6 @@
          fetch('data/publications.json')
             .then(function(r) { return r.json(); })
             .then(function(items) {
-               document.getElementById('papers-selected').innerHTML = items.filter(function(p) { return p.selected; }).map(paperHtml).join('');
                document.getElementById('papers-all').innerHTML = items.map(paperHtml).join('');
             });
       </script>
@@ -208,38 +200,10 @@
       <!-- ========== PROJECTS ========== -->
       <div class="docs-section">
          <span class="anchor" id="projects"></span>
-         <h4>Projects</h4>
-         <ul class="tab-nav">
-            <li><div class="button active" data-ref="#projects-selected">Selected</div></li>
-            <li><div class="button" data-ref="#projects-all">All</div></li>
-         </ul>
-         <div class="tab-content">
-            <div class="tab-pane active" id="projects-selected">
-               <div class="projects-scroll" id="projectsScroll"></div>
-            </div>
-            <div class="tab-pane" id="projects-all">
-               <div class="project-filters" id="projectFilters"></div>
-               <div class="project-list" id="projectList"></div>
-            </div>
-         </div>
+         <h2>Projects</h2>
+         <div class="projects-scroll" id="projectsScroll"></div>
       </div>
       <script>
-         var activeProjectFilter = 'all';
-         function renderProjectList(items) {
-            document.getElementById('projectList').innerHTML = items.map(function(p) {
-               return '<div class="project-list-item" data-tags="' + p.tags.join(' ') + '">' +
-                  '<span class="paper-year">' + p.year + '</span>' +
-                  '<div class="project-list-body">' +
-                  '<p class="project-list-title"><a href="' + p.link + '">' + p.title + '</a></p>' +
-                  '<p class="project-list-desc">' + p.description + '</p>' +
-                  '<div class="project-list-tags">' +
-                  p.tagLabels.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') +
-                  '</div></div></div>';
-            }).join('');
-            document.querySelectorAll('#projectList .project-list-item').forEach(function(item) {
-               item.style.display = (activeProjectFilter === 'all' || item.dataset.tags.split(' ').includes(activeProjectFilter)) ? 'flex' : 'none';
-            });
-         }
          fetch('data/projects.json')
             .then(function(r) { return r.json(); })
             .then(function(items) {
@@ -251,48 +215,32 @@
                      '<p class="project-card-byline">' + p.byline + '</p>' +
                      '</div></a>';
                }).join('');
-               var allTags = ['all'];
-               items.forEach(function(p) { p.tags.forEach(function(t) { if (!allTags.includes(t)) allTags.push(t); }); });
-               document.getElementById('projectFilters').innerHTML = allTags.map(function(t) {
-                  return '<span class="project-filter' + (t === 'all' ? ' active' : '') + '" data-filter="' + t + '">' + t.charAt(0).toUpperCase() + t.slice(1) + '</span>';
-               }).join('');
-               document.querySelectorAll('.project-filter').forEach(function(btn) {
-                  btn.addEventListener('click', function() {
-                     activeProjectFilter = this.dataset.filter;
-                     document.querySelectorAll('.project-filter').forEach(function(b) { b.classList.remove('active'); });
-                     this.classList.add('active');
-                     renderProjectList(items);
-                  });
-               });
-               renderProjectList(items);
             });
       </script>
 
       <!-- ========== VITÆ ========== -->
       <div class="docs-section">
          <span class="anchor" id="resume"></span>
-         <h4>Vit&#230;</h4>
-         <p style="margin-bottom:1.8rem">Full CV in <a href="assets/cv/ADITYA KHUNTIA RESUME .pdf" target="_blank">PDF</a>.</p>
+         <h2>Vit&#230;</h2>
+         <p class="cv-link">Full CV in <a href="assets/cv/ADITYA KHUNTIA RESUME .pdf" target="_blank">PDF</a>.</p>
 
          <!-- Experience -->
          <div class="vita-group">
             <div class="vita-group-label">Experience</div>
-            <div class="vita-tabs">
-               <div class="vita-tab-nav">
-                  <div class="vita-tab-btn active" data-target="vita-qualcomm">Qualcomm</div>
-                  <div class="vita-tab-btn" data-target="vita-gquants">GQuants Investech</div>
+            <div class="vita-item">
+               <span class="vita-year">2026</span>
+               <div class="vita-body">
+                  <p class="vita-org">Qualcomm &mdash; Software Engineering Intern</p>
+                  <p class="vita-meta">May &ndash; Jul 2026</p>
+                  <p class="vita-detail-open">Architected an AI system that generates HLD and SDD documents from raw engineering artifacts — PRDs, Jira tickets, and legacy specifications. Built a multi-stage LLM pipeline with structured validation, iterative self-correction, and Human-in-the-Loop orchestration using the Claude Agent SDK.</p>
                </div>
-               <div class="vita-tab-content">
-                  <div class="vita-tab-pane active" id="vita-qualcomm">
-                     <p class="vita-tc-role">Software Engineering Intern</p>
-                     <p class="vita-tc-period">May – Jul 2026</p>
-                     <p class="vita-tc-detail">Architected an AI system that generates HLD and SDD documents from raw engineering artifacts — PRDs, Jira tickets, and legacy specifications. Built a multi-stage LLM pipeline with structured validation, iterative self-correction, and Human-in-the-Loop orchestration using the Claude Agent SDK.</p>
-                  </div>
-                  <div class="vita-tab-pane" id="vita-gquants">
-                     <p class="vita-tc-role">SWE &amp; ML Intern</p>
-                     <p class="vita-tc-period">Apr 2024 – May 2025</p>
-                     <p class="vita-tc-detail">Built production-grade LLM summarization pipelines processing 50,000+ monthly corporate filings. Designed recursive parsers for 30+ financial data formats across XBRL and NSE RSS feeds. Built Django REST APIs for GenAI financial updates and ETL workflows for Cash Flow, P&amp;L, and Balance Sheet data.</p>
-                  </div>
+            </div>
+            <div class="vita-item">
+               <span class="vita-year">2024</span>
+               <div class="vita-body">
+                  <p class="vita-org">GQuants Investech &mdash; SWE &amp; ML Intern</p>
+                  <p class="vita-meta">Apr 2024 &ndash; May 2025</p>
+                  <p class="vita-detail-open">Built production-grade LLM summarization pipelines processing 50,000+ monthly corporate filings. Designed recursive parsers for 30+ financial data formats across XBRL and NSE RSS feeds. Built Django REST APIs for GenAI financial updates and ETL workflows for Cash Flow, P&amp;L, and Balance Sheet data.</p>
                </div>
             </div>
          </div>
@@ -302,18 +250,18 @@
             <div class="vita-group-label">Education</div>
 
             <div class="vita-item">
-               <span class="vita-year">2023</span>
+               <span class="vita-year">2023&ndash;27</span>
                <div class="vita-body">
                   <p class="vita-org">Delhi Technological University</p>
-                  <p class="vita-meta">B.Tech, Mathematics &amp; Computing Engineering &nbsp;&middot;&nbsp; 2023 – 2027 &nbsp;&middot;&nbsp; GPA 8.88 / 10</p>
+                  <p class="vita-meta">B.Tech, Mathematics &amp; Computing Engineering &nbsp;&middot;&nbsp; GPA 8.88 / 10</p>
                </div>
             </div>
 
             <div class="vita-item">
-               <span class="vita-year">2009</span>
+               <span class="vita-year">2009&ndash;23</span>
                <div class="vita-body">
                   <p class="vita-org">Amity International School, Saket</p>
-                  <p class="vita-meta">CBSE &nbsp;&middot;&nbsp; 2009 – 2023 &nbsp;&middot;&nbsp; Class XII: 96% &nbsp;&middot;&nbsp; Class X: 97%</p>
+                  <p class="vita-meta">CBSE &nbsp;&middot;&nbsp; Class XII: 96% &nbsp;&middot;&nbsp; Class X: 97%</p>
                </div>
             </div>
          </div>
@@ -323,48 +271,30 @@
             <div class="vita-group-label">Leadership</div>
 
             <div class="vita-item">
-               <span class="vita-year">2024</span>
+               <span class="vita-year">2024&ndash;</span>
                <div class="vita-body">
                   <p class="vita-org">180 Degrees Consulting, DTU</p>
-                  <p class="vita-meta">President &nbsp;&middot;&nbsp; 2024 – Present</p>
+                  <p class="vita-meta">President</p>
                </div>
             </div>
 
             <div class="vita-item">
-               <span class="vita-year">2024</span>
+               <span class="vita-year">2024&ndash;</span>
                <div class="vita-body">
                   <p class="vita-org">DTU Times</p>
-                  <p class="vita-meta">Associate Editor &nbsp;&middot;&nbsp; 2024 – Present &nbsp;&middot;&nbsp; 50-member team &nbsp;&middot;&nbsp; 3,000+ copies per edition</p>
+                  <p class="vita-meta">Associate Editor &nbsp;&middot;&nbsp; 50-member team &nbsp;&middot;&nbsp; 3,000+ copies per edition</p>
                </div>
             </div>
          </div>
 
       </div>
-      <script>
-         document.querySelectorAll('.vita-tab-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-               var target = this.dataset.target;
-               document.querySelectorAll('.vita-tab-btn').forEach(function(b) { b.classList.remove('active'); });
-               document.querySelectorAll('.vita-tab-pane').forEach(function(p) { p.classList.remove('active'); });
-               this.classList.add('active');
-               document.getElementById(target).classList.add('active');
-            });
-         });
-      </script>
 
+      </main>
       <!-- ========== FOOTER ========== -->
-      <div class="footer">
-         <div class="row">
-            <div class="four columns">Aditya Khuntia</div>
-            <div class="four columns">&nbsp;</div>
-            <div class="four columns">
-               <a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
-               &nbsp;
-               <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-               &nbsp;&middot;&nbsp; Built with <a href="https://jekyllrb.com">Jekyll</a>
-            </div>
-         </div>
-      </div>
+      <footer class="footer">
+         <span>&copy; Aditya Khuntia</span>
+         <span><a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener">GitHub</a> &middot; <a href="mailto:adityakhuntia05@gmail.com">Email</a></span>
+      </footer>
 
    </div><!-- end .container -->
    <!-- End Document
