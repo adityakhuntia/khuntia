@@ -1,5 +1,17 @@
 [
   {
+    "id": "btp-delayed-facts",
+    "year": "2026",
+    "title": "Delayed Paired Facts in AI Memory (B.Tech Project)",
+    "byline": "Keeping facts whose value only appears once a complementary fact arrives.",
+    "description": "Final-year research on fixed-size AI memory: a retention method with a waiting room for facts of uncertain value, with Avni Dhir.",
+    "image": "",
+    "link": "projects/btp-delayed-facts.html",
+    "tags": ["ai", "research"],
+    "tagLabels": ["AI", "Research"],
+    "selected": false
+  },
+  {
     "id": "saarathi",
     "year": "2021",
     "title": "Saarathi: Navigating India's COVID-Safe Routes",

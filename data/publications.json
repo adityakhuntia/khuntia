@@ -1,5 +1,15 @@
 [
   {
+    "year": "2026",
+    "title": "Delayed Associative Relevance: Retaining Facts Whose Value Arrives Later in AI Memory",
+    "authors": "<b>Aditya Khuntia</b>, Avni Dhir",
+    "venue": "B.Tech final-year project, Delhi Technological University (manuscript in preparation)",
+    "links": [
+      { "label": "project page", "url": "projects/btp-delayed-facts.html" }
+    ],
+    "selected": true
+  },
+  {
     "year": "2022",
     "title": "Expressify: Connecting through global phrases, idioms, culture, and heritage",
     "authors": "Divyaansh Seth, <b>Aditya Khuntia</b>",

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>Aditya Khuntia | Delayed Paired Facts in AI Memory</title>
+   <meta name="description" content="Delayed associative relevance in fixed-size AI memory — B.Tech final-year project by Aditya Khuntia and Avni Dhir">
+   <meta name="author" content="Aditya Khuntia">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,600' rel='stylesheet' type='text/css'>
+   <link href='https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400;600&display=swap' rel='stylesheet' type='text/css'>
+   <link rel="stylesheet" href=../libs/external/skeleton/normalize.css>
+   <link rel="stylesheet" href=../libs/external/skeleton/skeleton.css>
+   <link rel="stylesheet" href=../libs/custom/my_css.css>
+   <script src=../libs/external/jquery-3.1.1.min.js></script>
+   <link rel="stylesheet" href=../libs/external/font-awesome-4.7.0/css/font-awesome.min.css>
+   <link rel="stylesheet" href=../libs/external/academicons-1.8.6/css/academicons.min.css>
+   <link rel="stylesheet" href=../libs/external/skeleton_tabs/skeleton-tabs.css>
+   <script src=../libs/external/skeleton_tabs/skeleton-tabs.js></script>
+   <script src=../libs/custom/my_js.js></script>
+   <link rel="icon" type="image/png" href=../libs/icon.png>
+   <link rel="shortcut icon" type="image/png" href=../libs/icon.png>
+   <link rel="stylesheet" href="proj.css">
+</head>
+<body>
+<div class="container">
+
+   <section class="header">
+      <div class="row">
+         <div class="three columns">
+            <a href="../index.html"><img title="Photo by: Eliza Grinell" class="u-max-full-width header-profile-img" src='../assets/profile-pics/ADITYA.jpg'></a>
+         </div>
+         <div class="nine columns main-description">
+            <h1>Aditya Khuntia</h1>
+            <p class="header-degree">B.Tech, Mathematics &amp; Computing Engineering</p>
+            <p class="header-institution">Delhi Technological University</p>
+            <p><a class="header-email" href="mailto:adityakhuntia05@gmail.com">adityakhuntia05@gmail.com</a></p>
+            <p class="header-social">
+               <a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+               <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+            </p>
+         </div>
+      </div>
+   </section>
+
+   <div class="navbar-spacer"></div>
+   <nav class="navbar">
+      <div class="container">
+         <ul class="navbar-list">
+            <li class="navbar-item"><a class="navbar-link" href="../index.html#about">About</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../index.html#news">News</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../index.html#publications">Publications</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../index.html#projects">Projects</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../index.html#resume">Vita</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../resources.html">Resources</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../blog.html">Blog</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="../wordle/wordle.html"><i class="fa fa-lock"></i></a></li>
+         </ul>
+      </div>
+   </nav>
+
+   <!-- ========== BTP ========== -->
+   <div class="docs-section">
+      <a href="../index.html#projects" class="proj-back">&larr; Projects</a>
+      <h4>Delayed Paired Facts in AI Memory</h4>
+      <p class="proj-meta">2026 &nbsp;&middot;&nbsp; B.Tech final-year project, DTU &nbsp;&middot;&nbsp; Research in progress &nbsp;&middot;&nbsp; AI &middot; Memory &middot; LLMs</p>
+
+      <p>With Avni Dhir. Supervised by Dr. Anshul Arora, Department of Applied Mathematics, Delhi Technological University.</p>
+
+      <p>AI assistants keep a fixed-size memory, so they must decide what to delete. Current systems judge a fact by what is known about it today. A fact can look unimportant now and become essential weeks later, when a complementary fact arrives, but by then it may be gone. We call this <b>delayed associative relevance</b>.</p>
+
+      <p>The project defines the problem, measures its difficulty with a relative gap (the delay between the two facts divided by memory capacity), and proposes a retention method for it. The method scores each fact on anticipated usefulness, distinctiveness, usage, link strength and context across two time windows, tracks how little evidence exists about it, and places facts of uncertain value in a small waiting room for a limited time before deciding.</p>
+
+      <h4 style="margin-top: 2.8rem">Early result</h4>
+      <p>In a small pilot on synthetic streams (language-model scoring of 380 notes), admitting facts to the waiting room by score kept more delayed pairs than importance-only retention (+0.079 &plusmn; 0.020 in pair availability), while random admission and shuffled scores gave no gain. The pilot is small and synthetic; it motivates the study rather than proving the method.</p>
+
+      <h4 style="margin-top: 2.8rem">Next</h4>
+      <p>Testing on public multi-hop data against reproduced baselines, measuring survival across delays, memory sizes and compression strategies, and the cost of the waiting room.</p>
+
+      <p><a href="../index.html#publications">Publication entry &rarr;</a></p>
+   </div>
+
+   <!-- ========== FOOTER ========== -->
+   <div class="footer">
+      <div class="row">
+         <div class="four columns">Aditya Khuntia</div>
+         <div class="four columns">&nbsp;</div>
+         <div class="four columns">
+            <a href="https://www.linkedin.com/in/aditya-khuntia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+            &nbsp;
+            <a href="https://github.com/adityakhuntia" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+         </div>
+      </div>
+   </div>
+
+</div><!-- end .container -->
+
+</div><!-- end .container -->
+
+</body>
+</html>
